@@ -14,7 +14,7 @@ Built with **Vite** (dev server + build), **three.js** (page curl), **GSAP + Scr
 
 ```
 .
-├── index.html            All page content (cover, hero, moments, about, services, content, contact)
+├── index.html            All page content (cover, hero, moments, about, services, content, coder, contact)
 ├── src/
 │   ├── main.js           All behaviour: effects, scroll scenes, 3D page turn, loading cover
 │   └── style.css         All styling (variables first, then one block per section, phone overrides last)

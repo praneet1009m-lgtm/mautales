@@ -626,6 +626,7 @@ function build() {
   // --- about / content / services intro: simple reveal on scroll ---
   popIn($('#about'), '#about');
   popIn($('#content'), '#content');
+  popIn($('#coder'), '#coder');
   popIn($('.sv-intro'), '#services');
   gsap.from('#about .ab-photo', {
     scrollTrigger: {trigger: '#about', start: 'top 70%', once: true},
@@ -651,8 +652,8 @@ function build() {
    * 3) draw()/drawM() bend the mesh for scroll progress p (desktop spread / phone single page).
    * 4) kill() puts the normal page back when the turn is finished.
    * Only the right-hand page lifts on desktop. */
-  const secs = ['#moments', '#about', '#services', '#content', '#contact'];
-  const order = ['#hero', '#moments', '#about', '#services', '#content', '#contact'];
+  const secs = ['#moments', '#about', '#services', '#content', '#coder', '#contact'];
+  const order = ['#hero', '#moments', '#about', '#services', '#content', '#coder', '#contact'];
   const anims = sec => {
     const out = [];
     ScrollTrigger.getAll().forEach(t => {
@@ -1333,6 +1334,7 @@ async function boot() {
     ease: 'power1.out',
     onUpdate: () => (cnt.textContent = Math.round(prog.v)),
   });
+  await document.fonts.load('400 160px "Caveat Brush"').catch(() => {}); // the coder title is drawn from this font
   await document.fonts.ready;
   await Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 6000))]);
   $$('svg.hw').forEach(buildHW);

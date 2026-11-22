@@ -3,7 +3,7 @@
   index.html - the page itself. All content (text, photos, stickers) is written here;
   styling is in src/style.css and the behaviour in src/main.js.
   Order: <head> (phone-landscape fit script, fonts) > loading cover > cursor/nav/music >
-  <main> with 6 sections (hero, moments, about, services, content, contact) > YouTube popup.
+  <main> with 7 sections (hero, moments, about, services, content, coder, contact) > YouTube popup.
   Each section is a "spread" (two book pages); the page-turn effect swaps between them.
 -->
 <html lang="en">
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       crossorigin="anonymous"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=DM+Serif+Display:ital@0;1&family=Special+Elite&family=Nanum+Pen+Script&family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Caveat+Brush&family=DM+Serif+Display:ital@0;1&family=Special+Elite&family=Nanum+Pen+Script&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
@@ -118,6 +118,7 @@
       ><a href="#about" style="--c: #b9c99a">About</a
       ><a href="#services" style="--c: #e9c46a">Services</a
       ><a href="#content" style="--c: #d9a7c7">Content</a
+      ><a href="#coder" style="--c: #9fb6dd">Coder</a
       ><a href="#contact" style="--c: #a8c3d6">Contact</a>
     </nav>
     <audio id="music" src="/audio/BackgroundMusic.mp3" loop preload="none"></audio>
@@ -668,6 +669,302 @@
                 ><span class="meta">15 Jan 2026 · 584 views</span></span
               ></a
             >
+          </div>
+        </div>
+      </section>
+
+      <!-- CODER (After Class): her GitHub projects, built like a page of her journal -->
+      <section id="coder" class="spread coder">
+        <div class="sheet journal">
+          <div class="cd-stage">
+            <!-- title -->
+            <svg class="cd-burst l" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M52 14 L28 4" />
+              <path d="M50 40 L14 38" />
+              <path d="M52 64 L30 76" />
+            </svg>
+            <h2 class="cd-title">
+              <svg class="hw cd-brush" data-size="160" data-text="After Class"></svg
+              ><span class="sr">After Class</span>
+            </h2>
+            <svg class="cd-burst r" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M8 18 L30 6" />
+              <path d="M10 40 L44 36" />
+              <path d="M8 62 L28 72" />
+            </svg>
+            <p class="cd-sub">creator by day, coder by night</p>
+            <svg class="doodle cd-swoosh" viewBox="0 0 320 30" aria-hidden="true">
+              <path d="M6 24 C70 14 150 8 230 9 S300 12 314 6" />
+            </svg>
+            <svg class="cd-star r1 pop" viewBox="0 0 60 60" aria-hidden="true">
+              <path d="M30 6l6 17 18 1-14 11 5 18-15-10-15 10 5-18L6 24l18-1z" />
+            </svg>
+
+            <!-- three project polaroids -->
+            <figure class="cd-pol p1">
+              <i class="tape cd-tape gingham"></i>
+              <div class="cd-screen ch">
+                <div class="ch-top"><b>CampusHub</b><i>⋮</i></div>
+                <p class="ch-hi">Welcome back, Student! <span class="wave">👋</span></p>
+                <div class="ch-tiles">
+                  <span class="t1"
+                    ><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" /></svg>Courses</span
+                  ><span class="t2"
+                    ><svg viewBox="0 0 24 24">
+                      <path d="M6 3h9l4 4v14H6z" />
+                      <path d="M9 11h7M9 14h7M9 17h5" /></svg
+                    >Assignments</span
+                  ><span class="t3"
+                    ><svg viewBox="0 0 24 24">
+                      <path d="M4 4h16v16H4z" />
+                      <path d="M7 15l3-4 3 3 4-6" /></svg
+                    >Grades</span
+                  ><span class="t4"
+                    ><svg viewBox="0 0 24 24">
+                      <path d="M3 6h18v12H3z" />
+                      <path d="M3 6l9 7 9-7" /></svg
+                    >Community</span
+                  >
+                </div>
+                <p class="ch-h">Upcoming Assignments</p>
+                <ul class="ch-list">
+                  <li><i></i>Math Problem Set<em>• 20 Nov</em></li>
+                  <li><i></i>DBMS Lab Report<em>22 Nov</em></li>
+                </ul>
+              </div>
+              <figcaption>CampusHub</figcaption>
+              <span class="cd-stk pop s1">Python</span>
+              <a
+                class="cd-tag pop g1"
+                href="https://github.com/mansii1007/CampusHub"
+                target="_blank"
+                rel="noopener"
+                >view code
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+                  /></svg
+              ></a>
+              <svg class="doodle cd-fav" viewBox="0 0 40 70" aria-hidden="true">
+                <path d="M10 66 C6 46 12 26 30 10" />
+                <path d="M19 11 L31 9 L30 21" />
+              </svg>
+              <span class="cd-favt">my<br />fav!</span>
+            </figure>
+            <figure class="cd-pol p2">
+              <i class="tape cd-tape dots"></i>
+              <div class="cd-screen cb">
+                <div class="ch-top"><b>CineBook</b><i>⋯</i></div>
+                <p class="cb-sub">Your movie journey.</p>
+                <div class="cb-search">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="M15 15l5 5" /></svg
+                  >Search movies, shows...
+                </div>
+                <div class="cb-tabs">
+                  <b>Popular</b><span>Now Playing</span><span>Top Rated</span>
+                </div>
+                <div class="cb-posters">
+                  <div class="cb-card">
+                    <div class="cb-art a1"><i></i></div>
+                    <b>Desert Song</b><small>★★★★<s>★</s></small>
+                  </div>
+                  <div class="cb-card">
+                    <div class="cb-art a2"><i></i></div>
+                    <b>Night Atom</b><small>★★★★<s>★</s></small>
+                  </div>
+                </div>
+              </div>
+              <figcaption>CineBook</figcaption>
+              <span class="cd-stk pop s2">Python</span>
+              <a
+                class="cd-tag pop g2"
+                href="https://github.com/mansii1007/CineBook"
+                target="_blank"
+                rel="noopener"
+                >view code
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+                  /></svg
+              ></a>
+            </figure>
+            <figure class="cd-pol p3">
+              <i class="tape cd-tape grid"></i>
+              <div class="cd-screen pk">
+                <p class="pk-h">PARKING LOT SYSTEM</p>
+                <div class="pk-avail">
+                  <b>A</b>
+                  <div><small>PARKING AVAILABLE</small><strong>23 / 50 Spaces</strong></div>
+                </div>
+                <div class="pk-gates">
+                  <div>
+                    <small>ENTRY</small>
+                    <svg viewBox="0 0 40 22">
+                      <path d="M6 15l3-7c1-2 2-3 4-3h14c2 0 3 1 4 3l3 7v4H6z" />
+                      <circle cx="12" cy="18" r="2.6" />
+                      <circle cx="28" cy="18" r="2.6" /></svg
+                    ><em>OPEN</em>
+                  </div>
+                  <div>
+                    <small>EXIT</small>
+                    <svg viewBox="0 0 40 22">
+                      <path d="M6 15l3-7c1-2 2-3 4-3h14c2 0 3 1 4 3l3 7v4H6z" />
+                      <circle cx="12" cy="18" r="2.6" />
+                      <circle cx="28" cy="18" r="2.6" /></svg
+                    ><em>OPEN</em>
+                  </div>
+                </div>
+                <p class="pk-r">RECENT ACTIVITY</p>
+                <ul class="pk-list">
+                  <li><i></i>KA-01-HH-1234</li>
+                  <li><i></i>MH-12-AB-5678</li>
+                </ul>
+              </div>
+              <figcaption>Parking Lot System</figcaption>
+              <span class="cd-stk pop s3">Java</span>
+              <a
+                class="cd-tag pop g3"
+                href="https://github.com/mansii1007/parking-lot-management-system"
+                target="_blank"
+                rel="noopener"
+                >view code
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+                  /></svg
+              ></a>
+            </figure>
+            <!-- report card + github stamp -->
+            <div class="cd-report">
+              <i class="cd-clip"></i>
+              <p class="rc-h">REPORT CARD <span>★</span></p>
+              <table>
+                <tr>
+                  <td>REPOSITORIES</td>
+                  <td>13</td>
+                </tr>
+                <tr>
+                  <td>FAV LANGUAGE</td>
+                  <td>C</td>
+                </tr>
+                <tr>
+                  <td>PYTHON</td>
+                  <td class="hrt">♥</td>
+                </tr>
+                <tr>
+                  <td>JAVA</td>
+                  <td>
+                    <svg class="cup" viewBox="0 0 28 18">
+                      <path d="M5 4h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" />
+                      <path d="M19 6h2a3 3 0 0 1 0 6h-2" />
+                      <path d="M3 17h20" />
+                    </svg>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="cd-gh">
+              <i class="cd-ytape"></i>
+              <a
+                class="cd-stamp"
+                href="https://github.com/mansii1007"
+                target="_blank"
+                rel="noopener"
+                ><span>GitHub: mansii1007</span></a
+              >
+            </div>
+
+            <!-- coffee ring + laptop sticker -->
+            <div class="cd-desk">
+              <svg class="cd-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="58" cy="60" r="44" />
+                <circle class="in" cx="58" cy="60" r="40" />
+                <path class="dr" d="M98 74c6 2 9 6 7 10" />
+                <circle class="dt" cx="104" cy="92" r="3" />
+                <circle class="dt" cx="16" cy="30" r="2" />
+              </svg>
+              <svg class="cd-laptop pop" viewBox="0 0 120 92" aria-hidden="true">
+                <path
+                  class="die"
+                  d="M18 6h84a6 6 0 0 1 6 6v52l10 12a5 5 0 0 1-4 8H6a5 5 0 0 1-4-8l10-12V12a6 6 0 0 1 6-6z"
+                />
+                <rect class="bd" x="20" y="13" width="80" height="50" rx="3" />
+                <rect class="sc" x="25" y="18" width="70" height="40" rx="2" />
+                <path
+                  class="ht"
+                  d="M60 50c-10-7-15-11-15-17a7 7 0 0 1 15-2 7 7 0 0 1 15 2c0 6-5 10-15 17z"
+                />
+                <path class="bs" d="M14 66h92l8 10H6z" />
+                <path class="kb" d="M22 70h76M24 73h72" />
+              </svg>
+            </div>
+
+            <!-- mini projects notebook page -->
+            <div class="cd-note">
+              <i class="cd-pin"></i>
+              <img class="cd-sprig" src="/img/coder/sprig.webp" alt="" />
+              <h3>
+                Mini Projects
+                <svg class="cd-star y" viewBox="0 0 60 60" aria-hidden="true">
+                  <path d="M30 6l6 17 18 1-14 11 5 18-15-10-15 10 5-18L6 24l18-1z" />
+                </svg>
+              </h3>
+              <ul>
+                <li>
+                  <a href="https://github.com/mansii1007/KBC-c" target="_blank" rel="noopener"
+                    >KBC quiz</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/mansii1007/bank-management-c"
+                    target="_blank"
+                    rel="noopener"
+                    >Bank manager</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/mansii1007/smart-expense-manager-c"
+                    target="_blank"
+                    rel="noopener"
+                    >Expense tracker</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/mansii1007/student-database-c"
+                    target="_blank"
+                    rel="noopener"
+                    >Student DB</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/mansii1007/calculator-c"
+                    target="_blank"
+                    rel="noopener"
+                    >Calculator</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/mansii1007/tic-tac-toc.c"
+                    target="_blank"
+                    rel="noopener"
+                    >Tic-Tac-Toe</a
+                  >
+                </li>
+                <li>
+                  <a href="https://github.com/mansii1007/Snake-game" target="_blank" rel="noopener"
+                    >Snake game</a
+                  >
+                </li>
+              </ul>
+              <span class="cd-stk pop s4">C</span>
+            </div>
           </div>
         </div>
       </section>
