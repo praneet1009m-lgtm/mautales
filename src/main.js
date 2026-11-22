@@ -854,7 +854,7 @@ function build() {
     defines: {MOB: mobile ? '1.' : '0.'},
     fragmentShader: `uniform sampler2D tF,tB;uniform float bend;varying vec2 vUv;varying vec3 vN;
   void main(){vec3 n=normalize(vN);vec4 c;if(gl_FrontFacing){c=texture2D(tF,vUv);}else{n=-n;c=texture2D(tB,vec2(1.-vUv.x,vUv.y));if(MOB>.5){vec4 fr=texture2D(tF,vec2(1.-vUv.x,vUv.y));float g=dot(fr.rgb,vec3(.3,.59,.11));c=vec4(mix(vec3(.93,.88,.78),vec3(g)*vec3(1.,.95,.85),.1),1.);}}
-   vec3 L=normalize(vec3(-.35,.3,1.));float d0=L.z;float d=max(dot(n,L),0.);float sh=(.28+.72*d)/(.28+.72*d0);
+   vec3 L=normalize(vec3(-.35,.3,1.));float d0=L.z;float d=max(dot(n,L),0.);float sh=(.4+.6*d)/(.4+.6*d0);
    vec3 H=normalize(vec3(-.62,.18,.76));float sp=pow(max(dot(n,H),0.),48.)*.32*bend;
    float rim=smoothstep(.0,.35,1.-abs(n.z))*.10*bend; // darken where the sheet turns edge-on
    float ao=mix(1.,.78+.22*smoothstep(-.2,.9,n.z),bend*MOB); // soft self-shadow inside the curl
@@ -927,7 +927,7 @@ function build() {
   for (let k = 0; k < order.length - 1; k++) {
     jobs.push([order[k], 'exit'], [order[k + 1], 'entry']);
   }
-  const SNAPMODE = location.search.includes('snap');
+  const SNAPMODE = new URLSearchParams(location.search).has('snap'); // exact ?snap only (not ?nosnap)
   // build-time page textures (node prerender.mjs): same snapshot() output, saved per viewport, so no multi-second snapshot work at runtime
   // loadPre(): load ready-made textures for this exact screen size; returns false if there is no match
   const loadPre = async () => {
@@ -1258,7 +1258,7 @@ function build() {
       id: 'turn' + k,
       // phones: never leave a page hanging half-turned. Release finishes or cancels the turn by finger speed / how far it got
       snap:
-        (mobile || !fine) && !location.search.includes('nosnap')
+        (mobile || !fine) && !new URLSearchParams(location.search).has('nosnap')
           ? {
               snapTo: (v, self) => {
                 if (v <= 0.002 || v >= 0.998) return v;
