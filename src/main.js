@@ -542,7 +542,13 @@ function build() {
   const S = lH + envH * 0.04;
   if (mobile) {
     wrap.style.marginTop = '36px';
-    wrap.style.setProperty('margin-bottom', `calc(22vh + ${S}px)`, 'important');
+    // the envelope only slides down a little, so it stays tucked behind the letter and just its bottom edge peeks out (it used to drop fully below it,
+    // leaving a big empty envelope and a long blank stretch before the contact stickers)
+    wrap.style.setProperty(
+      'margin-bottom',
+      `calc(${Math.round(envH * 0.3 + innerHeight * 0.05)}px + ${Math.round(lH - envH * 1.38 + innerHeight * 0.18)}px)`,
+      'important'
+    );
   }
   const ctl = gsap.timeline({
     scrollTrigger: mobile
@@ -563,14 +569,14 @@ function build() {
     .set(flap, {zIndex: 1})
     .addLabel('rise')
     .to(letter, {
-      y: mobile ? -lH - envH * 0.04 + envH * 0.18 : -lH * 0.72,
+      y: mobile ? -lH + envH * 0.8 : -lH * 0.72,
       duration: mobile ? 0.27 : 0.26,
       ease: mobile ? 'power1.inOut' : 'power2.out',
     })
     .set(letter, {zIndex: 7})
     .to(letter, {
       y: () => {
-        if (mobile) return -lH - envH * 0.04 + envH * 0.18;
+        if (mobile) return -lH + envH * 0.8;
         const hb = head.getBoundingClientRect().bottom - gsap.getProperty(head, 'y');
         const wr =
           wrap.offsetTop +
@@ -580,7 +586,12 @@ function build() {
       },
       duration: 0.001,
     });
-  if (mobile) ctl.to(wrap, {y: S, duration: 0.27, ease: 'power1.inOut'}, 'rise');
+  if (mobile)
+    ctl.to(
+      wrap,
+      {y: () => lH - envH * 1.38 + innerHeight * 0.18, duration: 0.27, ease: 'power1.inOut'},
+      'rise'
+    );
   // final: letter in front, envelope sinks
   if (!mobile) {
     ctl
@@ -626,7 +637,7 @@ function build() {
   // --- about / content / services intro: simple reveal on scroll ---
   popIn($('#about'), '#about');
   popIn($('#content'), '#content');
-  popIn($('#coder'), '#coder');
+  // popIn($('#coder'), '#coder'); // After Class page hidden for now
   popIn($('.sv-intro'), '#services');
   gsap.from('#about .ab-photo', {
     scrollTrigger: {trigger: '#about', start: 'top 70%', once: true},
@@ -652,8 +663,8 @@ function build() {
    * 3) draw()/drawM() bend the mesh for scroll progress p (desktop spread / phone single page).
    * 4) kill() puts the normal page back when the turn is finished.
    * Only the right-hand page lifts on desktop. */
-  const secs = ['#moments', '#about', '#services', '#content', '#coder', '#contact'];
-  const order = ['#hero', '#moments', '#about', '#services', '#content', '#coder', '#contact'];
+  const secs = ['#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
+  const order = ['#hero', '#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
   const anims = sec => {
     const out = [];
     ScrollTrigger.getAll().forEach(t => {

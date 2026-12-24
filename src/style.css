@@ -4041,3 +4041,27 @@ svg.hw.cd-brush text {
     transition: none;
   }
 }
+
+/* ===== phone polish (projects page hidden): keep every page fully visible before its page turn ===== */
+@media (max-width: 860px) and (orientation: portrait) {
+  /* hero photo page: the bottom polaroids used to run past the point where the page turn starts */
+  .hero .p1 {
+    top: auto;
+    bottom: 15%;
+    left: 3%;
+  }
+  .hero .p2 {
+    bottom: 15%;
+  }
+  .hero .hero-pic {
+    height: 80%;
+  }
+  .hero .kraftback {
+    height: 74%;
+  }
+  /* content: last row of videos used to be cut by the turn to Contact */
+  .co-r {
+    padding-bottom: 5vh;
+    row-gap: calc(5 * var(--vw));
+  }
+}

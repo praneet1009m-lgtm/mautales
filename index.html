@@ -3,7 +3,7 @@
   index.html - the page itself. All content (text, photos, stickers) is written here;
   styling is in src/style.css and the behaviour in src/main.js.
   Order: <head> (phone-landscape fit script, fonts) > loading cover > cursor/nav/music >
-  <main> with 7 sections (hero, moments, about, services, content, coder, contact) > YouTube popup.
+  <main> with 6 sections (hero, moments, about, services, content, contact; the coder / After Class page is hidden for now) > YouTube popup.
   Each section is a "spread" (two book pages); the page-turn effect swaps between them.
 -->
 <html lang="en">
@@ -118,8 +118,8 @@
       ><a href="#about" style="--c: #b9c99a">About</a
       ><a href="#services" style="--c: #e9c46a">Services</a
       ><a href="#content" style="--c: #d9a7c7">Content</a
-      ><a href="#coder" style="--c: #9fb6dd">Coder</a
-      ><a href="#contact" style="--c: #a8c3d6">Contact</a>
+      ><!-- hidden for now (restore with the After Class page): <a href="#coder" style="--c: #9fb6dd">Coder</a> -->
+      <a href="#contact" style="--c: #a8c3d6">Contact</a>
     </nav>
     <audio id="music" src="/audio/BackgroundMusic.mp3" loop preload="none"></audio>
 
@@ -673,11 +673,14 @@
         </div>
       </section>
 
-      <!-- CODER (After Class): her GitHub projects, built like a page of her journal -->
+      <!-- CODER (After Class) page hidden for now: kept below, not rendered. To restore: put it back in place,
+           restore its inner HTML comments, and un-hide the Coder tab + the #coder entries in src/main.js.
+      <template id="coder-hidden">
+      /* CODER (After Class): her GitHub projects, built like a page of her journal */
       <section id="coder" class="spread coder">
         <div class="sheet journal">
           <div class="cd-stage">
-            <!-- title -->
+            /* title */
             <svg class="cd-burst l" viewBox="0 0 60 80" aria-hidden="true">
               <path d="M52 14 L28 4" />
               <path d="M50 40 L14 38" />
@@ -700,7 +703,7 @@
               <path d="M30 6l6 17 18 1-14 11 5 18-15-10-15 10 5-18L6 24l18-1z" />
             </svg>
 
-            <!-- three project polaroids -->
+            /* three project polaroids */
             <figure class="cd-pol p1">
               <i class="tape cd-tape gingham"></i>
               <div class="cd-screen ch">
@@ -836,7 +839,7 @@
                   /></svg
               ></a>
             </figure>
-            <!-- report card + github stamp -->
+            /* report card + github stamp */
             <div class="cd-report">
               <svg class="cd-clip" viewBox="0 0 22 60" aria-hidden="true">
                 <path
@@ -885,7 +888,7 @@
               >
             </div>
 
-            <!-- coffee ring + laptop sticker -->
+            /* coffee ring + laptop sticker */
             <div class="cd-desk">
               <svg class="cd-ring" viewBox="0 0 120 120" aria-hidden="true">
                 <circle class="st" cx="58" cy="60" r="42" />
@@ -920,7 +923,7 @@
               </svg>
             </div>
 
-            <!-- mini projects notebook page -->
+            /* mini projects notebook page */
             <div class="cd-note">
               <i class="cd-pin"></i>
               <img class="cd-sprig" src="/img/coder/sprig.webp" alt="" />
@@ -987,6 +990,8 @@
           </div>
         </div>
       </section>
+      </template>
+      -->
 
       <div class="washi-mq pink">
         <div class="mq">
