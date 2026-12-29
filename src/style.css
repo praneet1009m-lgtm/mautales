@@ -5841,3 +5841,945 @@ html.ps body main #contact .ps-chapter-sticker {
   left: 83%;
   width: 17%;
 }
+
+/* ===== PHONE BOOK: upright phones, fixed full-screen pages turned by scroll flicks with the 3D curl ===== */
+/* ===== PHONE BOOK: upright phones, fixed full-screen pages turned by scroll flicks with the 3D curl ===== */
+html.pb {
+  --pbh: 100dvh;
+  height: var(--pbh);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.pb body {
+  position: fixed;
+  inset: 0;
+  height: var(--pbh);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+html.pb main {
+  position: fixed;
+  inset: 0;
+  height: var(--pbh);
+  overflow: hidden;
+}
+html.pb main > .washi-mq {
+  display: none;
+}
+html.pb main > section.spread,
+html.pb main > .pin-spacer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: var(--pbh) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  visibility: hidden;
+}
+html.pb .pin-spacer > section.spread {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: var(--pbh) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+html.pb main > section.spread.pb-on,
+html.pb main > .pin-spacer:has(> section.pb-on),
+html.pb main > .pin-spacer > section.pb-on {
+  visibility: visible;
+}
+html.pb main .sheet {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  transform: none !important;
+}
+/* --- phone pages: HERO = intro on top, photo collage below, all on one screen --- */
+html.pb .hero .sheet {
+  display: flex;
+  flex-direction: column;
+}
+html.pb .hero .pg-l {
+  flex: 0 0 auto;
+  padding: 62px calc(7 * var(--vw)) 6px;
+}
+html.pb .hero h1 {
+  width: 62vw;
+}
+html.pb .hero .h-crown {
+  width: calc(17 * var(--vw));
+  left: 44vw;
+  top: 40px;
+}
+html.pb .hero .d-under {
+  width: 46vw;
+  top: auto;
+  bottom: 2px;
+}
+html.pb .hero .tag-l {
+  font-size: 27px;
+  margin-top: 6px;
+}
+html.pb .hero .desc {
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+html.pb .hero .cta {
+  margin-top: 10px;
+}
+html.pb .hero .cta .stk {
+  width: 38vw;
+}
+html.pb .hero .pg-r {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+  position: relative;
+}
+html.pb .hero .p1 {
+  bottom: 17%;
+}
+html.pb .hero .p2 {
+  bottom: 17%;
+}
+html.pb .hero .cam {
+  bottom: 1.5%;
+  top: auto;
+}
+/* --- phone pages: ABOUT = photo on top, the letter below --- */
+html.pb .about .sheet {
+  display: flex;
+  flex-direction: column;
+}
+html.pb .about .pg-l {
+  flex: 0 0 40%;
+  height: auto !important;
+  position: relative;
+}
+html.pb .about .tab-about {
+  top: 52px;
+  width: 36vw;
+}
+html.pb .about .ab-photo {
+  top: 60px;
+  width: 40vw;
+  height: 58vw;
+  left: 30vw;
+}
+html.pb .about .pg-r {
+  flex: 1 1 auto;
+  padding: 10px calc(7 * var(--vw)) 44px calc(14 * var(--vw));
+}
+html.pb .about h2 svg {
+  width: 62vw;
+}
+html.pb .about .big {
+  font-size: 20px;
+}
+html.pb .about p:not(.big):not(.type):not(.sign) {
+  font-size: 13px;
+}
+html.pb .about .card {
+  width: 62vw;
+}
+html.pb .about .pg-l {
+  flex-basis: 37%;
+}
+html.pb .about .ab-photo {
+  top: 56px;
+  width: 36vw;
+  height: 52vw;
+  left: 32vw;
+}
+html.pb .about .pg-r {
+  padding-top: 6px;
+  padding-bottom: 8px;
+}
+html.pb .about .big {
+  font-size: 19px;
+  margin-top: 8px;
+  line-height: 1.25;
+}
+html.pb .about p:not(.big):not(.type):not(.sign) {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+html.pb .about .card {
+  width: 58vw;
+  margin-top: 8px;
+}
+html.pb .about .sign {
+  font-size: 27px !important;
+  margin-top: 4px;
+}
+html.pb .about .pg-r > .type {
+  font-size: 11px;
+}
+/* --- phone pages: SERVICES = small intro on top, the 10 service tags as a 2 x 5 grid --- */
+html.pb .services .sheet {
+  display: flex;
+  flex-direction: column;
+}
+html.pb .services .sv-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+html.pb .sv-intro {
+  flex: 0 0 auto;
+  padding: 58px calc(7 * var(--vw)) 0;
+}
+html.pb .sv-intro h2 svg {
+  width: 56vw;
+}
+html.pb .sv-intro .sub {
+  font-size: 19px;
+  max-width: 62vw;
+}
+html.pb .sv-mau {
+  position: absolute;
+  right: 2vw;
+  top: 70px;
+  width: 30vw;
+  margin: 0;
+}
+html.pb .sv-book {
+  display: none;
+}
+html.pb .services .line {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+html.pb .services .tags {
+  height: 100%;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 0 2vw;
+  padding: 4px 4vw 0;
+}
+html.pb .services .hang {
+  margin-top: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+html.pb .services .hang img {
+  width: 84%;
+  height: auto;
+  max-height: 100%;
+  margin: 0 !important;
+  object-fit: contain;
+}
+html.pb .sv-end {
+  display: none;
+}
+html.pb .services .hang {
+  min-height: 0;
+  overflow: visible;
+}
+html.pb .services .hang img {
+  max-height: 100%;
+}
+html.pb .sv-end {
+  display: block;
+  flex: 0 0 auto;
+  padding: 0 0 6px;
+  text-align: center;
+}
+html.pb .sv-end .stkr {
+  display: none;
+}
+html.pb .sv-end .hand {
+  font-size: 22px;
+}
+html.pb .services .line {
+  flex: 1 1 0 !important;
+  height: auto !important;
+}
+html.pb .sv-end {
+  height: auto !important;
+  flex: 0 0 auto !important;
+}
+/* cards keep their portrait shape: let them be taller than their row and overlap the clothespin gap of the next row */
+html.pb .services .hang img {
+  width: auto;
+  height: 118%;
+  max-height: none;
+}
+html.pb .services .hang {
+  align-items: flex-start;
+}
+html.pb .services .tags {
+  padding-bottom: 34px;
+}
+/* --- phone pages: CONTENT = channel intro + shorts (one row that fits) + latest videos, all on one screen --- */
+html.pb .content .sheet {
+  display: flex;
+  flex-direction: column;
+}
+html.pb .content .co-l {
+  flex: 0 0 auto;
+  padding: 56px calc(6 * var(--vw)) 0;
+}
+html.pb .content .co-l h2 svg {
+  width: 52vw;
+}
+html.pb .content .co-l .sub {
+  font-size: 19px;
+}
+html.pb .content .sub-btn {
+  margin-top: 10px;
+  font-size: 21px;
+}
+html.pb .content .shorts {
+  margin-top: 10px;
+}
+html.pb .content .strip {
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+html.pb .content .strip .fr {
+  flex: none;
+  width: auto;
+  max-height: none;
+}
+html.pb .content .co-r {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px calc(5 * var(--vw)) 40px;
+  gap: 6px 4vw;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+}
+html.pb .content .co-r .vid {
+  min-height: 0;
+}
+html.pb .content .co-r {
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  padding-bottom: 6px;
+}
+html.pb .content .co-r .vid .ph {
+  aspect-ratio: 16/8.2;
+}
+html.pb .content .vid .cap {
+  padding-top: 3px;
+}
+html.pb .content .vid .cap strong {
+  font-size: 16px;
+}
+html.pb .content .vid .cap small {
+  font-size: 12px;
+}
+html.pb .content .vid .meta {
+  font-size: 8px;
+}
+html.pb .content .co-latest {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+html.pb .content .co-stats {
+  margin-top: 8px;
+}
+html.pb .content .strip .fr span {
+  font-size: 8px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+html.pb .content .co-l h2 svg {
+  width: 46vw;
+}
+html.pb .content .shorts {
+  margin-top: 6px;
+}
+html.pb .content .co-r .vid .ph {
+  aspect-ratio: 16/7.4;
+}
+html.pb .content .vid .cap strong {
+  font-size: 15px;
+  line-height: 1;
+}
+/* --- phone pages: CONTACT = title, opened letter with the envelope tucked behind it, contact stickers, footer --- */
+html.pb .contact .sheet {
+  padding: 54px 0 0 !important;
+  justify-content: flex-start;
+}
+html.pb .contact .ct-head {
+  width: 62vw;
+  flex: 0 0 auto;
+}
+html.pb .contact .env-wrap {
+  position: relative !important;
+  left: auto;
+  top: auto;
+  width: 88vw;
+  height: 58vw !important;
+  margin: 160px auto 0 !important;
+  flex: 0 0 auto;
+  transform: none !important;
+}
+html.pb .contact .letter {
+  height: 150% !important;
+  padding: 12px 16px;
+  font-size: 19px;
+  gap: 3px;
+  transform: none !important;
+  top: -150px !important;
+  height: 372px !important;
+  clip-path: none !important;
+}
+html.pb .contact .letter .to {
+  font-size: 27px;
+}
+html.pb .contact .letter input,
+html.pb .contact .letter textarea {
+  font-size: 19px;
+}
+html.pb .contact .letter textarea {
+  min-height: 0;
+}
+html.pb .contact .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+html.pb .contact .seal {
+  opacity: 0;
+}
+html.pb .contact .ct-side {
+  margin-top: 6px !important;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+html.pb .contact .ct-side.l {
+  margin-top: 4px !important;
+}
+html.pb .contact .ct-side > * {
+  width: 40vw;
+}
+html.pb .contact .ct-side.r > * {
+  width: 34vw;
+}
+html.pb .contact .ct-side.r {
+  margin-top: 0 !important;
+}
+html.pb .contact footer {
+  margin-top: 4px;
+  padding: 4px 3vw 6px;
+  gap: 2px;
+}
+html.pb .contact .letter textarea {
+  height: 64px;
+}
+html.pb .contact .letter button img {
+  height: 52px;
+  width: auto;
+}
+html.pb .contact .env-wrap {
+  margin-bottom: 0 !important;
+}
+html.pb .contact .letter {
+  z-index: 7;
+}
+/* phone pages on short screens (e.g. 360x740): tighten vertical spacing a little */
+html.pb .hero .cam {
+  bottom: 4.5%;
+}
+@media (max-height: 790px) {
+  html.pb .hero .pg-l {
+    padding-top: 54px;
+  }
+  html.pb .hero h1 {
+    width: 56vw;
+  }
+  html.pb .hero .desc {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  html.pb .hero .cta {
+    margin-top: 6px;
+  }
+  html.pb .about .pg-l {
+    flex-basis: 34%;
+  }
+  html.pb .about .sign {
+    font-size: 24px !important;
+  }
+  html.pb .about .card {
+    width: 52vw;
+  }
+  html.pb .content .co-l {
+    padding-top: 50px;
+  }
+  html.pb .content .co-r .vid .ph {
+    aspect-ratio: 16/6.6;
+  }
+  html.pb .contact .ct-head {
+    width: 54vw;
+  }
+  html.pb .contact .env-wrap {
+    margin-top: 140px !important;
+  }
+  html.pb .contact .letter {
+    top: -132px !important;
+    height: 340px !important;
+  }
+  html.pb .contact footer {
+    padding-bottom: 2px;
+  }
+}
+/* --- phone pages: keep every page's content above the bottom pager (arrows / dots / counter) --- */
+html.pb {
+  --ppbar: 44px;
+}
+html.pb .hero .cam {
+  bottom: 6.5%;
+}
+html.pb .moments .collage {
+  transform: translateY(-2.5%) scale(0.9);
+  transform-origin: 50% 22%;
+}
+html.pb .moments .mo-hint {
+  display: none; /* photos can't be dragged on phone pages */
+}
+html.pb .about .pg-r {
+  padding-bottom: var(--ppbar);
+}
+html.pb .services .sv-track {
+  padding-bottom: var(--ppbar);
+}
+html.pb .content .co-r {
+  padding-bottom: var(--ppbar);
+}
+html.pb .contact .sheet {
+  padding-bottom: var(--ppbar) !important;
+}
+html.pb .contact footer {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+/* contact: pull the letter + stickers up a little and slim the footer so the footer clears the pager */
+html.pb .contact .env-wrap {
+  margin-top: 146px !important;
+}
+html.pb .contact .letter {
+  top: -140px !important;
+  height: 344px !important;
+  gap: 1px;
+}
+html.pb .contact .letter textarea {
+  height: 50px;
+}
+html.pb .contact .letter button img {
+  height: 44px;
+}
+html.pb .contact .ct-side.l > * {
+  width: 36vw;
+}
+html.pb .contact .ct-side.r > * {
+  width: 31vw;
+}
+html.pb .contact footer .hand {
+  font-size: 19px;
+}
+html.pb .contact footer .type {
+  font-size: 9px;
+}
+@media (max-height: 790px) {
+  html.pb .contact .env-wrap {
+    margin-top: 128px !important;
+  }
+  html.pb .contact .letter {
+    top: -122px !important;
+    height: 312px !important;
+  }
+  html.pb .contact .letter textarea {
+    height: 42px;
+  }
+  html.pb .contact .ct-side.l > * {
+    width: 33vw;
+  }
+  html.pb .contact .ct-side.r > * {
+    width: 28vw;
+  }
+}
+/* phone pages: the off-screen copy used to photograph a page (snapshot) must be laid out like the real full-screen page */
+html.pb body > div > section.spread {
+  height: var(--pbh) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+html.pb body > div > section.spread > .sheet {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  transform: none !important;
+}
+/* phone pages: a later About rule reset the bottom padding, so the sign slid under the pager on short phones */
+html.pb .about .pg-r {
+  padding-bottom: calc(var(--ppbar) + 6px);
+}
+@media (max-height: 860px) {
+  html.pb .about .pg-l {
+    flex-basis: 33%;
+  }
+  html.pb .about .ab-photo {
+    top: 54px;
+    width: 32vw;
+    height: 46vw;
+    left: 34vw;
+  }
+  html.pb .about .card {
+    width: 54vw;
+  }
+}
+
+
+/* phone book: no bottom pager; a small page counter instead */
+html.pb {
+  --pbbar: 30px;
+  touch-action: none;
+}
+html.pb .pb-ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 85;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+html.pb .pb-count {
+  font: 11px/1 var(--type);
+  letter-spacing: 0.14em;
+  color: rgba(58, 36, 24, 0.8);
+  background: rgba(255, 250, 238, 0.78);
+  border: 1px solid rgba(80, 50, 25, 0.18);
+  padding: 4px 10px 3px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(40, 20, 5, 0.15);
+}
+html.pb .pb-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 26px;
+  font: 20px var(--hand);
+  color: #6b3a2a;
+  background: rgba(255, 250, 238, 0.75);
+  padding: 0 10px;
+  border-radius: 14px;
+  transition: opacity 0.5s;
+  animation: pbnudge 1.5s ease-in-out infinite;
+}
+html.pb .pb-hint.gone,
+html.pb:not([data-page='hero']) .pb-hint {
+  opacity: 0;
+}
+@keyframes pbnudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+/* phone book: chapter title pages */
+html.pb .pb-title .sheet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 26px 40px;
+}
+html.pb .pb-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  min-height: 52%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 58px 26px 64px;
+  transform: rotate(-0.8deg);
+  filter: drop-shadow(0 10px 14px rgba(40, 20, 5, 0.2));
+}
+html.pb .pb-card-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--noise), #fff8e9;
+  background-size: 220px, cover;
+}
+html.pb .pb-card-paper::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(107, 74, 54, 0.35);
+}
+html.pb .pb-tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  top: -10px;
+  z-index: 2;
+}
+html.pb .pb-tape.t1 {
+  left: 18px;
+  transform: rotate(-38deg);
+  background: rgba(232, 170, 160, 0.82);
+}
+html.pb .pb-tape.t2 {
+  right: 18px;
+  transform: rotate(38deg);
+  background: rgba(169, 195, 214, 0.82);
+}
+html.pb .pb-ch-about .pb-tape.t1,
+html.pb .pb-ch-content .pb-tape.t2 {
+  background: rgba(214, 196, 140, 0.82);
+}
+html.pb .pb-ch-services .pb-tape.t2,
+html.pb .pb-ch-contact .pb-tape.t1 {
+  background: rgba(184, 200, 160, 0.82);
+}
+html.pb .pb-num {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7a5238;
+}
+html.pb .pb-name {
+  position: relative;
+  margin: 0;
+  width: 100%;
+}
+html.pb .pb-name svg.hw {
+  display: block;
+  width: 78%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+}
+html.pb .pb-rule {
+  position: relative;
+  display: block;
+  width: 46%;
+  margin: 14px 0 12px;
+  border-top: 2px dashed rgba(122, 82, 56, 0.45);
+}
+html.pb .pb-line {
+  position: relative;
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+  color: #8a3b34;
+}
+html.pb .pb-sticker {
+  position: absolute;
+  right: -6px;
+  bottom: 26px;
+  width: 84px;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 4px 5px rgba(40, 20, 5, 0.25));
+}
+html.pb .pb-star {
+  position: absolute;
+  left: 22px;
+  bottom: 40px;
+  width: 34px;
+  color: #b98a4a;
+}
+html.pb .pb-next {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  margin: 0;
+  font-size: 19px;
+  color: #7a5238;
+  opacity: 0.8;
+}
+/* phone book: services page 1 = "what I do" (intro + the collab cards), page 2 = "why work with me" */
+html.pb .pb-subhead {
+  margin: 0 0 4px;
+  text-align: center;
+  font: 700 40px/1 var(--hand);
+  color: #fff6e6;
+}
+html.pb .pb-subhead small {
+  display: block;
+  margin-bottom: 6px;
+  font: 11px/1.4 var(--type);
+  letter-spacing: 0.18em;
+  color: #3a2418;
+}
+html.pb .pb-svc1 .sv-end,
+html.pb .pb-svc1 .nh-sv {
+  display: none;
+}
+html.pb .pb-svc2 .sv-intro,
+html.pb .pb-svc2 .line,
+html.pb .pb-svc2 .sv-prog,
+html.pb .pb-svc2 .sr-sv {
+  display: none;
+}
+html.pb .pb-svc2 .sv-track {
+  justify-content: center;
+  align-items: center;
+  padding: 90px 20px 40px;
+}
+html.pb .pb-svc2 .sv-end.pb-why {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 34px 22px 30px;
+  gap: 18px;
+  background: var(--noise), #fbf2df;
+  background-size: 220px, cover;
+  box-shadow: 0 10px 24px rgba(40, 20, 5, 0.22);
+  transform: rotate(-0.6deg);
+  position: relative;
+  text-align: center;
+}
+html.pb .pb-why .pb-subhead {
+  color: var(--ink);
+}
+html.pb .pb-why > .stkr {
+  width: 78%;
+  max-width: 280px;
+  position: static;
+  transform: none;
+}
+html.pb .pb-why-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--ink2, #4a3326);
+}
+html.pb .pb-why-heart {
+  margin: 0;
+  font: 700 28px/1.15 var(--hand);
+  text-align: center;
+  color: var(--wine);
+  transform: rotate(-1deg);
+}
+html.pb .pb-collab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 8px 26px;
+  background: var(--wine);
+  color: #fff8e9;
+  border: 4px solid #fff;
+  border-radius: 40px;
+  box-shadow: 0 6px 14px rgba(40, 20, 5, 0.22);
+  font: 700 27px/1 var(--hand);
+  transform: rotate(-1deg);
+  text-decoration: none;
+}
+html.pb .pb-why .nh-sv {
+  position: static;
+  margin: 0;
+  font-size: 21px;
+  transform: rotate(2deg);
+}
+/* phone book: content page 1 = channel + shorts, page 2 = latest videos */
+html.pb .pb-con1 .co-r {
+  display: none;
+}
+html.pb .pb-con2 .co-l,
+html.pb .pb-con2 > .sheet > .sr-co {
+  display: none;
+}
+html.pb .pb-con2 .sheet {
+  padding-top: 92px;
+}
+html.pb .pb-con2-head {
+  order: -1;
+  margin: 0;
+  text-align: center;
+  font-size: 34px;
+}
+html.pb .pb-con1 .shorts .strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+html.pb .pb-con1 .shorts {
+  margin-top: 18px;
+}
+/* phone book fixes: keep headings clear of the cassette, tidy content pages */
+html.pb .pb-svc1 .sv-intro {
+  padding-top: 104px;
+}
+html.pb .pb-svc1 .sv-mau {
+  top: 104px;
+}
+html.pb .pb-con2 .co-latest {
+  display: none;
+}
+html.pb .pb-con2 .co-r {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 5vw;
+  padding: 10px 6vw 40px;
+  align-content: start;
+}
+html.pb .pb-con2 .co-r .vid .ph {
+  aspect-ratio: 16/10;
+}
+html.pb .pb-con2 .sheet {
+  display: flex;
+  flex-direction: column;
+}
+html.pb .pb-con1 .shorts .strip .fr {
+  width: 100%;
+}
+html.pb .contact .ct-head {
+  width: 56vw;
+  margin-left: 6vw;
+}
+html.pb .pb-svc1 .sv-intro {
+  padding-top: 112px;
+}
+html.pb .pb-svc1 .pb-subhead {
+  text-align: left;
+  padding-left: 2vw;
+}
+html.pb .pb-svc1 .pb-subhead small {
+  text-align: left;
+}
+html.pb .pb-svc1 .sv-mau {
+  top: 118px;
+}
+html.pb .contact .ct-head {
+  width: 52vw;
+  margin-left: 4vw;
+  margin-top: 34px;
+}
+html.pb .contact .ct-head {
+  width: 50vw;
+  margin-left: 3vw;
+  margin-top: 62px;
+}

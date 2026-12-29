@@ -20,8 +20,8 @@
         if (matchMedia('(pointer:coarse)').matches && L && H < 600) {
           m.content = 'width=' + Math.round((720 * W) / H) + ',user-scalable=no';
         }
-        // Phones held upright: the scrapbook is a simple, spacious, naturally scrolling page (see PHONE SCROLL)
-        if (innerWidth <= 860 && !L) document.documentElement.classList.add('ps');
+        // Phones held upright: the scrapbook is a scroll-driven page-turning book (see PHONE BOOK)
+        if (innerWidth <= 860 && !L) document.documentElement.classList.add('pb');
         var o = L;
         addEventListener('resize', function () {
           var l = innerWidth > innerHeight;
