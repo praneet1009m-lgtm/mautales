@@ -32,6 +32,33 @@ const mobile = matchMedia('(max-width:860px)').matches,
   PB = document.documentElement.classList.contains('pb'),
   fine = matchMedia('(pointer:fine)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
+// phone book: photos/stickers of the later pages are written as data-src / data-srcset so they don't compete with the
+// first page while it loads. They are filled in once the site is ready (or straight away everywhere else, and in ?snap
+// so the build-time page textures always contain every image).
+const LATE = 'img[data-src],source[data-srcset],video[data-src]';
+const fillLate = () => {
+  $$(LATE).forEach(el => {
+    if (el.dataset.srcset) {
+      el.setAttribute('srcset', el.dataset.srcset);
+      delete el.dataset.srcset;
+    }
+    if (el.dataset.src) {
+      el.setAttribute('src', el.dataset.src);
+      delete el.dataset.src;
+    }
+  });
+};
+const deferLate = PB && !new URLSearchParams(location.search).has('snap');
+if (!deferLate) fillLate();
+else {
+  const later = () => {
+    const t0 = Date.now();
+    const c = () => (window.__ready || Date.now() - t0 > 20000 ? setTimeout(fillLate, 300) : setTimeout(c, 100));
+    c();
+  };
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later);
+}
 // Lenis gives the buttery smooth scrolling; it is paused until the loading cover finishes.
 // Upright phones use the browser's own scrolling instead.
 const lenis = PS || PB
@@ -204,6 +231,7 @@ function physics(el) {
  * pages (second Services / Content pages) get the same click handlers as the originals.
  * Order: hero, [chapter] moments, [chapter] about, [chapter] services "what I do", services "why work with me",
  *        [chapter] content shorts, content latest videos, [chapter] contact. */
+const PB_SMALL = {"/img/hero/crown.webp": "/img/hero/m/crown.webp", "/img/contact/youtube.webp": "/img/contact/m/youtube.webp", "/img/contact/insta.webp": "/img/contact/m/insta.webp", "/img/hero/hero_pic.webp": "/img/hero/m/hero_pic.webp", "/img/hero/film1.webp": "/img/hero/m/film1.webp", "/img/hero/pic1.webp": "/img/hero/m/pic1.webp", "/img/hero/pic4.webp": "/img/hero/m/pic4.webp", "/img/hero/note_top.webp": "/img/hero/m/note_top.webp", "/img/hero/note_bottom.webp": "/img/hero/m/note_bottom.webp", "/img/services/cam.webp": "/img/services/m/cam.webp", "/img/services/coffee.webp": "/img/services/m/coffee.webp", "/img/about/flower1.webp": "/img/about/m/flower1.webp", "/img/about/6.webp": "/img/about/m/6.webp", "/img/hero/pic5.webp": "/img/hero/m/pic5.webp", "/img/hero/pic6.webp": "/img/hero/m/pic6.webp", "/img/hero/pic3.webp": "/img/hero/m/pic3.webp", "/img/about/heart.webp": "/img/about/m/heart.webp", "/img/about/star.webp": "/img/about/m/star.webp", "/img/about/flower2.webp": "/img/about/m/flower2.webp", "/img/about/tag1.webp": "/img/about/m/tag1.webp", "/img/about/cam.webp": "/img/about/m/cam.webp", "/img/services/mau.webp": "/img/services/m/mau.webp", "/img/services/flowers.webp": "/img/services/m/flowers.webp", "/img/contact/contact_me.webp": "/img/contact/m/contact_me.webp", "/img/contact/mail.webp": "/img/contact/m/mail.webp", "/img/contact/response_time.webp": "/img/contact/m/response_time.webp", "/img/contact/send_letter.webp": "/img/contact/m/send_letter.webp", "/img/contact/seal.webp": "/img/contact/m/seal.webp", "/yt/s2mBiQzp1Uc.webp": "/yt/m/s2mBiQzp1Uc.webp", "/yt/yXhniFOILDA.webp": "/yt/m/yXhniFOILDA.webp", "/yt/xyJa-wStcCM.webp": "/yt/m/xyJa-wStcCM.webp", "/yt/GvJLfmbod4s.webp": "/yt/m/GvJLfmbod4s.webp", "/yt/KFBepyrHDAg.webp": "/yt/m/KFBepyrHDAg.webp", "/yt/WckXw83NMFE.webp": "/yt/m/WckXw83NMFE.webp", "/yt/VPUOnl-RxGg.webp": "/yt/m/VPUOnl-RxGg.webp", "/img/hero/pic2.webp": "/img/hero/m/pic2.webp", "/img/about/15.webp": "/img/about/m/15.webp", "/img/about/tag2.webp": "/img/about/m/tag2.webp", "/img/services/book.webp": "/img/services/m/book.webp", "/img/services/pen.webp": "/img/services/m/pen.webp", "/img/contact/available_for.webp": "/img/contact/m/available_for.webp", "/img/contact/telephone.webp": "/img/contact/m/telephone.webp"}; // phone-sized copies (3x the displayed size) of the chapter stickers
 const PB_PAGES = [];
 function preparePhoneBook() {
   const main = $('main');
@@ -228,7 +256,7 @@ function preparePhoneBook() {
       '<h2 class="pb-name"><svg class="hw" data-size="150" data-text="' + name + '"></svg></h2>' +
       '<i class="pb-rule" aria-hidden="true"></i>' +
       '<p class="hand pb-line">' + line + '</p>' +
-      '<img class="pb-sticker" src="' + sticker + '" alt="" />' +
+      '<img class="pb-sticker" src="' + (PB_SMALL[sticker] || sticker) + '" alt="" />' +
       '<svg class="doo pb-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6l6 17 18 1-14 11 5 18-15-10-15 10 5-18L6 24l18-1z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>' +
       '<p class="hand pb-next">turn the page ↓</p>' +
       '</div></div>';
@@ -324,7 +352,9 @@ function preparePhoneBook() {
 if (PB) preparePhoneBook();
 
 const items = $$('.collage .c');
-items.forEach(it => {
+items.forEach(it0 => {
+  // phone: a sticker wrapped in <picture> (phone-sized copy) moves together with its <picture>
+  const it = it0.parentElement && it0.parentElement.tagName === 'PICTURE' ? it0.parentElement : it0;
   const w = document.createElement('div');
   w.className = 'cw';
   it.before(w);
@@ -1314,7 +1344,15 @@ function build() {
         a = vw / vh;
       const cand = man.filter(m => m.mobile === mobile);
       let set = cand.find(m => m.w === vw && m.h === vh);
-      if (!set) return false; // exact size only; otherwise capture at runtime so the texture matches the live page
+      // phone book: a real phone's viewport (browser toolbars, odd sizes) rarely matches a prepared size exactly, and the
+      // live capture freezes the phone for seconds. Use the closest prepared phone set instead; its textures are scaled to
+      // the screen below (same width = same layout scaled uniformly; otherwise stretched, a few % at most).
+      if (!set && PB && cand.length) {
+        const score = m => (m.w === vw ? 0 : 1 + Math.abs(m.w - vw) / vw) + Math.abs(m.h / m.w - vh / vw) * 0.5;
+        set = cand.slice().sort((x, y) => score(x) - score(y))[0];
+        window.__turnSet = set.id;
+      }
+      if (!set) return false; // desktop: exact size only; otherwise capture at runtime so the texture matches the live page
       // phone book: the page list changed; an older texture set without the new pages is unusable, capture live instead
       if (PB && order.some((s, k) => k < order.length - 1 && !set.snaps[key(s, 'exit')])) return false;
       const ks = Object.keys(set.snaps);
