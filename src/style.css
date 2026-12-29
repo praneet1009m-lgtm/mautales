@@ -7230,3 +7230,9 @@ html.pb .contact footer {
     height: 32px;
   }
 }
+/* phone: slightly smaller cassette music player */
+@media (max-width: 860px) {
+  header.nav #musicBtn.music {
+    zoom: 0.8;
+  }
+}
