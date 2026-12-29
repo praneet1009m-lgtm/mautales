@@ -35,13 +35,20 @@ const fillLate = () => {
   $$(LATE).forEach(el => {
     el.setAttribute('src', el.dataset.src);
     delete el.dataset.src;
+    // once a later photo/video has its size, re-measure the scroll ranges (as if it had loaded before start-up)
+    const fix = () => {
+      clearTimeout(fix.t);
+      fix.t = setTimeout(() => ScrollTrigger.refresh(), 150);
+    };
+    if (el.tagName === 'VIDEO') el.addEventListener('loadedmetadata', fix, {once: true});
+    else el.decode().then(fix, fix);
   });
 };
 if (new URLSearchParams(location.search).has('snap')) fillLate();
 else {
   const later = () => {
     const t0 = Date.now();
-    const c = () => (window.__ready || Date.now() - t0 > 20000 ? setTimeout(fillLate, 300) : setTimeout(c, 100));
+    const c = () => (window.__ready || Date.now() - t0 > 20000 ? fillLate() : setTimeout(c, 100));
     c();
   };
   if (document.readyState === 'complete') later();
