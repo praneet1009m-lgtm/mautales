@@ -6940,3 +6940,194 @@ html.pb .pb-svc3 .hang .pin {
   top: 0;
   z-index: 3;
 }
+
+/* ===== desktop: Services split into three spreads (my services · more services · why work with me), like the phone book ===== */
+html:not(.pb) .dk-svc1 .sv-track,
+html:not(.pb) .dk-svc3 .sv-track {
+  width: 100%;
+}
+html:not(.pb) .dk-svc1 .sv-prog,
+html:not(.pb) .dk-svc3 .sv-prog,
+html:not(.pb) .dk-svc1 .sv-end,
+html:not(.pb) .dk-svc1 .nh-sv {
+  display: none;
+}
+html:not(.pb) .dk-svc1 .line,
+html:not(.pb) .dk-svc3 .line {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  height: 100%;
+}
+html:not(.pb) .dk-svc1 .string,
+html:not(.pb) .dk-svc3 .string {
+  display: none;
+}
+html:not(.pb) .dk-svc1 .tags,
+html:not(.pb) .dk-svc3 .tags {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+html:not(.pb) .dk-svc1 .tags {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 9vh 3vw 7vh 1vw;
+  gap: 1vh 1vw;
+}
+html:not(.pb) .dk-svc3 .tags {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 25vh 9vw 4vh;
+  gap: 1vh 3vw;
+}
+html:not(.pb) .dk-svc1 .sv-intro {
+  width: 44vw;
+}
+html:not(.pb) .dk-svc1 .hang,
+html:not(.pb) .dk-svc3 .hang {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html:not(.pb) .dk-svc1 .hang img,
+html:not(.pb) .dk-svc3 .hang img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin-top: 0;
+}
+html:not(.pb) .dk-svc1 .hang:nth-child(odd),
+html:not(.pb) .dk-svc3 .hang:nth-child(odd) {
+  rotate: -2deg;
+}
+html:not(.pb) .dk-svc1 .hang:nth-child(even),
+html:not(.pb) .dk-svc3 .hang:nth-child(even) {
+  rotate: 2deg;
+}
+/* more services heading */
+html:not(.pb) .dk-more-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6vh;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+html:not(.pb) .dk-more-head .type {
+  margin: 0 0 0.4vh;
+  color: #4a2c1a;
+}
+html:not(.pb) .dk-more-title {
+  margin: 0;
+}
+html:not(.pb) .dk-more-title svg {
+  width: min(34vw, 560px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+html:not(.pb) .dk-more-sub {
+  margin: 0.4vh 0 0;
+  font-size: 28px;
+  color: #3a2418;
+}
+html:not(.pb) .dk-svc3 .sv-intro,
+html:not(.pb) .dk-svc3 .sv-end,
+html:not(.pb) .dk-svc3 .nh-sv,
+html:not(.pb) .dk-svc3 .sr-sv {
+  display: none;
+}
+/* why work with me */
+html:not(.pb) .dk-svc2 .sv-intro,
+html:not(.pb) .dk-svc2 .line,
+html:not(.pb) .dk-svc2 .sv-prog,
+html:not(.pb) .dk-svc2 .sr-sv {
+  display: none;
+}
+html:not(.pb) .dk-svc2 .sv-track {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+html:not(.pb) .dk-svc2 .sv-end.dk-why {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(52vw, 760px);
+  height: auto;
+  padding: 6vh 4vw 5vh;
+  gap: 2.4vh;
+  background: var(--noise), #fbf2df;
+  background-size: 220px, cover;
+  box-shadow: 0 14px 30px rgba(40, 20, 5, 0.25);
+  transform: rotate(-0.6deg);
+  text-align: center;
+}
+html:not(.pb) .dk-why > .stkr {
+  position: relative;
+  width: min(26vw, 380px);
+  transform: rotate(-2deg);
+}
+html:not(.pb) .dk-subhead {
+  margin: 0;
+  font: 400 clamp(44px, 5.2vw, 84px)/1 var(--hand);
+  color: #3a2418;
+}
+html:not(.pb) .dk-subhead small {
+  display: block;
+  margin-bottom: 1.2vh;
+  font: 12px/1.4 var(--type);
+  letter-spacing: 0.2em;
+  color: #4a2c1a;
+}
+html:not(.pb) .dk-why-text {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.65;
+  color: #4a3326;
+}
+html:not(.pb) .dk-why-heart {
+  margin: 0;
+  font: 700 clamp(28px, 2.6vw, 42px)/1.15 var(--hand);
+  color: var(--wine);
+  transform: rotate(-1deg);
+}
+html:not(.pb) .dk-collab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 58px;
+  padding: 8px 34px;
+  background: var(--wine);
+  color: #fff8e9;
+  border: 4px solid #fff;
+  border-radius: 40px;
+  box-shadow: 0 6px 14px rgba(40, 20, 5, 0.22);
+  font: 700 clamp(26px, 2.2vw, 34px)/1 var(--hand);
+  transform: rotate(-1deg);
+  text-decoration: none;
+}
+html:not(.pb) .dk-why .nh-sv {
+  position: static;
+  margin: 0;
+  transform: rotate(2deg);
+}
+/* desktop 'more services' heading is not drawn by a scroll animation, so show the handwriting fully */
+html:not(.pb) .dk-more-title svg.hw tspan {
+  stroke-dashoffset: 0 !important;
+  fill-opacity: 1 !important;
+}

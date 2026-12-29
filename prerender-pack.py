@@ -16,10 +16,10 @@ for s in m:
             else: im=im.crop((0,0,half+2,im.size[1]))
         h=hashlib.md5(im.tobytes()).hexdigest()+str(x)
         if h in seen: new[K]=dict(seen[h]);continue
-        f='%d.webp'%len(seen);im.save(d+'/n'+f,quality=82,method=6)
+        f='%d.webp'%len(seen);im.save(d+'/n'+f,quality=(92 if not s['mobile'] else 82),method=6)
         seen[h]={'f':f,'h':e['h'],'x':x};new[K]=dict(seen[h])
     for f in os.listdir(d):
         if not f.startswith('n'): os.remove(d+'/'+f)
     for f in os.listdir(d): os.rename(d+'/'+f,d+'/'+f[1:])
-    s['snaps']=new;s['dpr']=2 if s['mobile'] else 1.5
+    s['snaps']=new;s['dpr']=2
 json.dump(m,open('public/turn/manifest.json','w'))

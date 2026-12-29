@@ -37,7 +37,7 @@ for (const [m, w, h] of SETS) {
   const mob = m === 'm';
   const ctx = await b.newContext({
     viewport: {width: w, height: h},
-    deviceScaleFactor: mob ? 2 : 1.5,
+    deviceScaleFactor: 2,
     isMobile: mob,
     hasTouch: mob,
   });

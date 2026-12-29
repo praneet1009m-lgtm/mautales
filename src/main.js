@@ -351,6 +351,56 @@ function preparePhoneBook() {
 }
 if (PB) preparePhoneBook();
 
+// desktop (and landscape tablets): Services becomes three page-turn spreads, like the phone book:
+// 'my services' with the first 4 cards, 'more services' with the remaining 6, then 'why work with me'.
+const DK = !PB && !PS && !mobile;
+function prepareDesktopServices() {
+  const stripIds = root => {
+    $$('[id]', root).forEach(e => e.removeAttribute('id'));
+  };
+  const s1 = $('#services'),
+    s3 = s1.cloneNode(true),
+    s2 = s1.cloneNode(true);
+  s3.id = 'services3';
+  stripIds(s3);
+  s2.id = 'services2';
+  stripIds(s2);
+  s1.after(s3);
+  s3.after(s2);
+  s1.classList.add('dk-svc1');
+  s3.classList.add('dk-svc3');
+  s2.classList.add('dk-svc2');
+  $$('.hang', s1).forEach((h, i) => i >= 4 && h.remove());
+  $$('.hang', s3).forEach((h, i) => i < 4 && h.remove());
+  const hm = document.createElement('div');
+  hm.className = 'dk-more-head';
+  hm.innerHTML =
+    '<p class="type">chapter 03 · work with me</p><h3 class="dk-more-title"><svg class="hw" data-size="150" data-text="more services"></svg></h3><p class="hand dk-more-sub">and a few more ways we can create together ♡</p>';
+  $('.sheet', s3).appendChild(hm);
+  const end = $('.sv-end', s2);
+  end.classList.add('dk-why');
+  const h2 = document.createElement('h3');
+  h2.className = 'dk-subhead';
+  h2.innerHTML = '<small>chapter 03 · work with me</small>why work with me';
+  const why = document.createElement('p');
+  why.className = 'dk-why-text';
+  why.textContent =
+    'I’m an engineering student and lifestyle creator sharing everyday stories about travel, fashion, beauty and café hopping — open to my first collaborations with brands that feel like me.';
+  const fresh = document.createElement('p');
+  fresh.className = 'dk-why-heart';
+  fresh.textContent = 'early collabs get my full heart & attention ♡';
+  const old = $('.hand', end);
+  const cta = document.createElement('a');
+  cta.className = 'dk-collab';
+  cta.href = '#contact';
+  cta.textContent = old.textContent.trim();
+  old.replaceWith(cta);
+  end.prepend(h2);
+  cta.before(why, fresh);
+  end.appendChild($('.nh-sv', s2));
+}
+if (DK) prepareDesktopServices();
+
 const items = $$('.collage .c');
 items.forEach(it0 => {
   // phone: a sticker wrapped in <picture> (phone-sized copy) moves together with its <picture>
@@ -413,7 +463,7 @@ function layoutHangs() {
 }
 const sw = hangs.map(() => ({a: 0, v: 0}));
 let lastV = 0;
-if (!PS && !PB)
+if (!PS && !PB && !DK)
   gsap.ticker.add(() => {
     const v = lenis.velocity || 0;
     lastV += (v - lastV) * 0.2;
@@ -873,7 +923,7 @@ function build() {
   window.__spineSafe = () => $$('.sheet').forEach(spineSafe);
   // --- services: the section stays pinned while the cards slide sideways ---
   const track = $('.sv-track');
-  if (!mobile) {
+  if (!mobile && !DK) {
     const dist = () => {
       const base = track.scrollWidth - innerWidth,
         X = innerWidth / 2,
@@ -1053,6 +1103,7 @@ function build() {
    * Only the right-hand page lifts on desktop. */
   const secs = ['#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
   const order = ['#hero', '#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
+  if (DK) order.splice(4, 0, '#services3', '#services2');
   if (PB) order.splice(0, order.length, ...PB_PAGES);
   const anims = sec => {
     const out = [];
@@ -1090,7 +1141,7 @@ function build() {
     }
     return out;
   };
-  const dpr = Math.min(devicePixelRatio || 1, mobile ? 2 : 1.5); // phones are 3x screens: 2x page textures stay crisp
+  const dpr = Math.min(devicePixelRatio || 1, 2); // page-turn textures are captured at up to 2x so they stay crisp on high-DPI screens
   // snapshot(sel, mode): builds a picture of one section ('exit' = finished state, 'entry' = just arrived)
   const snapshot = async (sel, mode) => {
     const sec = $(sel),
@@ -1144,7 +1195,7 @@ function build() {
       const L0 = li[i];
       if (!L0 || !L0.complete || !L0.naturalWidth || im.src.startsWith('data:')) return;
       try {
-        const k = Math.min(1, 900 / L0.naturalWidth),
+        const k = 1,
           cv = document.createElement('canvas');
         cv.width = Math.round(L0.naturalWidth * k);
         cv.height = Math.round(L0.naturalHeight * k);
@@ -1154,6 +1205,9 @@ function build() {
         im.src = cv.toDataURL('image/webp', 0.9);
       } catch (e) {}
     });
+    // <picture><source> (phone-sized copies) made html-to-image drop the <img> from the capture, so photos and stickers
+    // vanished from freshly captured page-turn textures. The clone already has the right image inlined, so drop the sources.
+    $$('picture > source', s).forEach(e => e.remove());
     if (!fontCSS) fontCSS = await getFontEmbedCSS(c).catch(() => '');
     const cvs = await toCanvas(c, {
       width: vw,
@@ -1198,9 +1252,10 @@ function build() {
     }
     const t = new THREE.CanvasTexture(o);
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    t.minFilter = THREE.LinearFilter;
-    t.generateMipmaps = false;
+    t.anisotropy = gl.capabilities.getMaxAnisotropy();
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.generateMipmaps = true;
     return t;
   };
   // --- three.js renderer, the bendable page mesh and its paper shader ---
@@ -1352,7 +1407,15 @@ function build() {
         set = cand.slice().sort((x, y) => score(x) - score(y))[0];
         window.__turnSet = set.id;
       }
-      if (!set) return false; // desktop: exact size only; otherwise capture at runtime so the texture matches the live page
+      // desktop: a window size without its own prepared set (browser chrome, zoom, unusual screens) used to fall back to the
+      // live html-to-image capture, which often dropped photos and stickers from the turning page. Use the prepared set with
+      // the closest shape instead; it is scaled to the window below.
+      if (!set && !PB && cand.length) {
+        const score = m => Math.abs(Math.log(m.h / m.w / (vh / vw))) * 3 + (Math.abs(m.w - vw) / vw) * 0.2;
+        set = cand.slice().sort((x, y) => score(x) - score(y))[0];
+        window.__turnSet = set.id;
+      }
+      if (!set) return false;
       // phone book: the page list changed; an older texture set without the new pages is unusable, capture live instead
       if (PB && order.some((s, k) => k < order.length - 1 && !set.snaps[key(s, 'exit')])) return false;
       const ks = Object.keys(set.snaps);
@@ -1391,6 +1454,7 @@ function build() {
       window.__snaps = (async () => {
         // old textures stay in use until each new one replaces it, so a turn never shows a blank page
         if (await loadPre()) return true;
+        await waitForImages();
         for (const [s, m] of jobs) {
           const K = key(s, m);
           SN[K] = (await snapshot(s, one(s) ? 'exit' : m)) || SN[K];
@@ -1399,6 +1463,24 @@ function build() {
       })();
     }, 400);
   });
+  // runtime capture only: make sure every photo/sticker is loaded and decoded first, otherwise it is missing from the texture
+  const waitForImages = async () => {
+    fillLate();
+    const imgs = $$('img').filter(im => im.getAttribute('src') || im.currentSrc);
+    await Promise.all(
+      imgs.map(async im => {
+        if (!im.complete)
+          await new Promise(r => {
+            im.addEventListener('load', r, {once: true});
+            im.addEventListener('error', r, {once: true});
+            setTimeout(r, 10000);
+          });
+        try {
+          await im.decode();
+        } catch (e) {}
+      })
+    );
+  };
   window.__kills = window.__kills || [];
   window.__exportSnaps = async () => {
     await window.__snaps;
@@ -1411,6 +1493,7 @@ function build() {
     window.__spineSafe();
     ScrollTrigger.refresh();
     if (await loadPre()) return true;
+    await waitForImages();
     for (const [s, m] of jobs) {
       const t0 = performance.now();
       const K = key(s, m);
@@ -1938,8 +2021,8 @@ function build() {
         stick('.co-r .tape', 0.45);
       } else if (id === 'contact') {
         // envelope opening: closed -> seal pops and falls away -> flap folds open in 3D -> letter slides up and settles (~2.2s)
+        // (the heading, side cards and footer are already in their final state, like the page-turn texture, so they don't replay)
         contactClosed();
-        rise('.ct-head', 0);
         const hide = letterHide();
         tl.fromTo(cSeal, {scale: 1}, {scale: 1.3, duration: 0.18, ease: 'power2.out'}, 0.2);
         tl.to(cSeal, {scale: 1.05, duration: 0.12, ease: 'power1.in'}, 0.38);
@@ -1954,8 +2037,6 @@ function build() {
           clipLetter();
         }}, 1.1);
         tl.set(cLetter, {zIndex: 7}, 2.1);
-        pop('.ct-side .stk, footer .stk', 1.7);
-        rise('footer', 1.8);
       }
       return tl;
     };
@@ -1966,6 +2047,12 @@ function build() {
       }
       if (entrance) entrance.progress(1).kill();
       entrance = entranceFor(pages[i]);
+    };
+    // after a page turn the curl texture already showed the landed page in its finished look, so the real page must not
+    // jump back to its pre-entrance state and replay. Only the Contact envelope still opens (its texture shows it sealed).
+    const arrive = i => {
+      if (pages[i].id === 'contact') return playEntrance(i);
+      finishEntrance();
     };
     const finishEntrance = () => {
       if (entrance) {
@@ -2019,7 +2106,7 @@ function build() {
         show(target);
         setHash();
         busy = false;
-        if (finish) playEntrance(target);
+        if (finish) arrive(target);
       };
       if (!d.ok) {
         // textures not ready: soft fade
@@ -2052,7 +2139,7 @@ function build() {
         finishEntrance();
         show(target);
         setHash();
-        playEntrance(target);
+        arrive(target);
         return;
       }
       if (Math.abs(target - cur) > 1) {
@@ -2069,7 +2156,7 @@ function build() {
             show(target);
             setHash();
             busy = false;
-            playEntrance(target);
+            arrive(target);
           },
         });
         return;
