@@ -440,6 +440,18 @@ function prepareDesktopServices() {
   whyWrap.className = 'dk-why-page';
   whyWrap.appendChild(end);
   $('.sheet', s3).appendChild(whyWrap);
+  // desktop: the 'What I Do' notebook in the bottom-left corner becomes a latte cup + torn coffee note
+  const intro = $('.sv-intro', s1);
+  const coffee = document.createElement('div');
+  coffee.className = 'dk-coffee';
+  coffee.setAttribute('aria-hidden', 'true');
+  coffee.innerHTML =
+    '<img class="dk-latte" src="/img/services/latte.webp" alt="" />' +
+    '<div class="dk-coffee-note"><i class="dk-coffee-paper torn"></i><i class="tape dk-coffee-tape"></i>' +
+    '<p class="hand">let\u2019s brew<br />some ideas<br />together <span class="dk-coffee-cup">\u2615</span> <span class="dk-coffee-heart">\u2661</span></p>' +
+    '<span class="dk-coffee-hearts">\u2661<br />\u2661</span></div>';
+  intro.appendChild(coffee);
+  torn($('.torn', coffee), 1.8);
 }
 if (DK) prepareDesktopServices();
 
@@ -531,8 +543,8 @@ function syncMusic() {
   const playing = !mus.paused && !mus.ended;
   mb.classList.toggle('on', playing);
   mb.setAttribute('aria-pressed', String(playing));
-  mb.setAttribute('aria-label', playing ? 'Pause our song' : 'Play our song');
-  $('small', mb).textContent = playing ? 'our song ♡' : 'play our song';
+  mb.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+  $('small', mb).textContent = 'music';
 }
 mb.onclick = () => {
   if (mus.paused) {
@@ -1369,7 +1381,8 @@ function build() {
    float rim=smoothstep(.0,.35,1.-abs(n.z))*.10*bend; // darken where the sheet turns edge-on
    float ao=mix(1.,.78+.22*smoothstep(-.2,.9,n.z),bend*MOB); // soft self-shadow inside the curl
    if(!gl_FrontFacing)c.rgb*=mix(1.,.93,MOB); // back of the leaf sits in its own shade
-   vec3 col=c.rgb*min(sh,1.06)*ao-rim+vec3(1.,.97,.9)*sp;gl_FragColor=vec4(col,1.);
+   if(!gl_FrontFacing&&MOB<.5)sh=max(sh,.86); // desktop: the back of the leaf stays paper-coloured instead of turning into a dark band
+   vec3 col=c.rgb*min(sh,1.06)*ao*(1.-rim)+vec3(1.,.97,.9)*sp;gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
   }`,
   });
@@ -1713,7 +1726,8 @@ function build() {
             x += W * du * Math.cos(ph);
             z += W * du * Math.sin(ph);
           }
-          pos[k] = x - vw / 2;
+          // desktop: let the leaf overlap the spine by 2px so no seam opens between the turning page and the left page
+          pos[k] = (i === 0 ? X - 2 : x) - vw / 2;
           pos[k + 1] = vh / 2 - v * vh * -1 - vh + 0;
           pos[k + 1] = -vh / 2 + v * vh;
           pos[k + 2] = z;

@@ -7461,3 +7461,74 @@ html:not(.pb) .dk-note-sticker {
   transform: rotate(-6deg);
   filter: drop-shadow(0 4px 5px rgba(40, 20, 5, 0.22));
 }
+
+/* ===== desktop: latte cup + torn coffee note replace the 'What I Do' notebook on 'my services' ===== */
+html:not(.pb) .dk-svc1 .sv-book,
+html:not(.pb) .dk-svc1 .sv-pen {
+  display: none;
+}
+html:not(.pb) .dk-coffee {
+  position: absolute;
+  left: 0.6vw;
+  bottom: 2.5vh;
+  width: min(24vw, 370px);
+  height: min(27vh, 220px);
+  z-index: 4;
+  pointer-events: none;
+}
+html:not(.pb) .dk-latte {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(0 10px 10px rgba(40, 20, 5, 0.28));
+}
+html:not(.pb) .dk-coffee-note {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  width: 52%;
+  padding: 3.2vh 1vw 2.6vh;
+  transform: rotate(3deg);
+  filter: drop-shadow(0 8px 8px rgba(40, 20, 5, 0.22));
+  text-align: center;
+}
+html:not(.pb) .dk-coffee-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--noise), #fbf1dc;
+  background-size: 220px, cover;
+}
+html:not(.pb) .dk-coffee-tape {
+  position: absolute;
+  left: 50%;
+  top: -1.4vh;
+  width: 42%;
+  height: 2.4vh;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(226, 206, 160, 0.85);
+  z-index: 2;
+}
+html:not(.pb) .dk-coffee-note p {
+  position: relative;
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 30px);
+  line-height: 1.15;
+  color: #4a3020;
+}
+html:not(.pb) .dk-coffee-cup {
+  font-size: 0.8em;
+}
+html:not(.pb) .dk-coffee-heart,
+html:not(.pb) .dk-coffee-hearts {
+  color: #8a3b34;
+}
+html:not(.pb) .dk-coffee-hearts {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  font-family: inherit;
+  font-size: clamp(12px, 1.1vw, 20px);
+  line-height: 0.9;
+}
