@@ -1154,11 +1154,16 @@ function build() {
     L.forEach(o => {
       if (mode === 'exit' || !o.scrub) o.a.progress(1);
     });
-    if (PB && sec.id === 'contact' && window.__pbContactClosed) window.__pbContactClosed();
+    let pose = null;
+    if (PB && sec.id === 'contact' && mode === 'exit' && window.__pbContactOpen) window.__pbContactOpen();
+    else if (PB && sec.id === 'contact' && window.__pbContactClosed) window.__pbContactClosed();
+    // phone book: 'entry' = the page as it looks the moment it is revealed, before its entrance animation plays
+    if (PB && mode === 'entry' && window.__pbEntryPose) pose = window.__pbEntryPose(sec);
     const c = sec.cloneNode(false);
     c.removeAttribute('style');
     const s = sh.cloneNode(true);
     L.forEach((o, i) => o.a.progress(saved[i]));
+    if (pose) pose.progress(1).kill();
     if (PB && !wasOn) sec.classList.remove('pb-on');
     s.style.transform = 'none';
     s.style.translate = 'none';
@@ -1382,11 +1387,14 @@ function build() {
   // --- page textures: load the prepared ones (public/turn) or capture them live in idle time ---
   const SN = {};
   const jobs = [];
-  const one = s => s === '#moments' || s === '#about';
+  // phone book: the incoming page's texture shows its pre-animation (entry) state, so Moments/About get their own entry capture
+  const one = s => !PB && (s === '#moments' || s === '#about');
   const key = (s, m) => s + (one(s) ? 'exit' : m);
   for (let k = 0; k < order.length - 1; k++) {
     jobs.push([order[k], 'exit'], [order[k + 1], 'entry']);
   }
+  // phone book: going back, the page being left is seen underneath in its finished state (Contact: envelope open)
+  if (PB) jobs.push(['#contact', 'exit']);
   const SNAPMODE = new URLSearchParams(location.search).has('snap'); // exact ?snap only (not ?nosnap)
   // build-time page textures (node prerender.mjs): same snapshot() output, saved per viewport, so no multi-second snapshot work at runtime
   // loadPre(): load ready-made textures for this exact screen size; returns false if there is no match
@@ -1791,7 +1799,15 @@ function build() {
       onLeaveBack: kill,
     });
     window.__kills.push(kill);
-    TURNS.push({make, kill, draw});
+    // phone book, back turn: the page being left (order[k+1]) stays visible underneath in its finished state
+    const underFinal = () => {
+      if (!mobile || !T) return;
+      const sf = SN[order[k + 1] + 'exit'];
+      if (!sf) return;
+      underMat.map = crop(sf, 0, 0, innerWidth, innerHeight, false);
+      underMat.needsUpdate = true;
+    };
+    TURNS.push({make, kill, draw, underFinal});
     warm.push(() => {
       if (T) return;
       const st = ScrollTrigger.getById('turn' + k);
@@ -1880,6 +1896,7 @@ function build() {
     );
     contactClosed();
     window.__pbContactClosed = contactClosed;
+    window.__pbContactOpen = contactOpen;
     // page counter
     const ui = document.createElement('div');
     ui.className = 'pb-ui';
@@ -2040,6 +2057,16 @@ function build() {
       }
       return tl;
     };
+    // snapshot helper: put a page in the state it has at the very start of its entrance animation
+    window.__pbEntryPose = sec => {
+      if (entrance) {
+        entrance.progress(1).kill();
+        entrance = null;
+      }
+      const tl = entranceFor(sec);
+      tl.pause(0);
+      return tl;
+    };
     const playEntrance = i => {
       if (reduce) {
         if (pages[i].id === 'contact') contactOpen();
@@ -2050,9 +2077,11 @@ function build() {
     };
     // after a page turn the curl texture already showed the landed page in its finished look, so the real page must not
     // jump back to its pre-entrance state and replay. Only the Contact envelope still opens (its texture shows it sealed).
-    const arrive = i => {
-      if (pages[i].id === 'contact') return playEntrance(i);
-      finishEntrance();
+    // forward: the incoming page's turn texture showed its pre-animation state, so its entrance plays now (no flash).
+    // back: the landing page was shown finished, so it stays finished without replaying.
+    const arrive = (i, dir = 1) => {
+      if (dir > 0) playEntrance(i);
+      else finishEntrance();
     };
     const finishEntrance = () => {
       if (entrance) {
@@ -2083,6 +2112,7 @@ function build() {
       showPair(k);
       const T0 = TURNS[k];
       T0.make(null);
+      if (dir < 0) T0.underFinal?.();
       if (!document.body.classList.contains('turning')) return false;
       drag = {k, dir, p: 0, ok: true};
       T0.draw(dir > 0 ? 0.0001 : 0.9999);
@@ -2106,7 +2136,7 @@ function build() {
         show(target);
         setHash();
         busy = false;
-        if (finish) arrive(target);
+        if (finish) arrive(target, d.dir);
       };
       if (!d.ok) {
         // textures not ready: soft fade
@@ -2136,13 +2166,15 @@ function build() {
       closeIfLeaving(target);
       hideHint();
       if (!animate) {
+        const dir0 = target > cur ? 1 : -1;
         finishEntrance();
         show(target);
         setHash();
-        arrive(target);
+        arrive(target, dir0);
         return;
       }
       if (Math.abs(target - cur) > 1) {
+        const fromIdx = cur;
         finishEntrance();
         const from = pages[cur],
           to = pages[target];
@@ -2156,7 +2188,7 @@ function build() {
             show(target);
             setHash();
             busy = false;
-            arrive(target);
+            arrive(target, target > fromIdx ? 1 : -1);
           },
         });
         return;

@@ -7131,3 +7131,102 @@ html:not(.pb) .dk-more-title svg.hw tspan {
   stroke-dashoffset: 0 !important;
   fill-opacity: 1 !important;
 }
+
+/* phone pages: the Contact page must fit above the pager on short phones too. The response-time card sits in the same
+   row as the Instagram / Email cards (it used to drop below them at full size), and the letter + envelope are a bit smaller. */
+html.pb .contact .sheet {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  justify-items: center;
+}
+html.pb .contact .ct-head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+html.pb .contact .env-wrap {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 80vw;
+  height: 52vw !important;
+  margin-top: 118px !important;
+}
+html.pb .contact .letter {
+  top: -112px !important;
+  height: 292px !important;
+  font-size: 17px;
+  padding: 10px 14px;
+}
+html.pb .contact .letter .to {
+  font-size: 24px;
+}
+html.pb .contact .letter input,
+html.pb .contact .letter textarea {
+  font-size: 17px;
+}
+html.pb .contact .letter textarea {
+  height: 38px;
+}
+html.pb .contact .letter button img {
+  height: 38px;
+}
+html.pb .contact .ct-side.l,
+html.pb .contact .ct-side.r {
+  display: contents;
+}
+html.pb .contact .ct-side.l > a:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 3;
+}
+html.pb .contact .ct-side.l > a:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 3;
+}
+html.pb .contact .ct-side.r img.stk {
+  grid-column: 3;
+  grid-row: 3;
+  width: 27vw;
+  margin-top: 4px;
+}
+html.pb .contact .ct-side.l > a {
+  width: 29vw !important;
+  margin-top: 6px;
+}
+html.pb .contact .ct-side.r > a {
+  display: none;
+}
+html.pb .contact footer {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 100%;
+}
+@media (max-height: 790px) {
+  html.pb .contact .env-wrap {
+    margin-top: 104px !important;
+  }
+  html.pb .contact .letter {
+    top: -98px !important;
+    height: 262px !important;
+  }
+}
+@media (max-height: 680px) {
+  html.pb .contact .sheet {
+    padding-top: 46px !important;
+  }
+  html.pb .contact .env-wrap {
+    margin-top: 92px !important;
+    width: 74vw;
+  }
+  html.pb .contact .letter {
+    top: -88px !important;
+    height: 236px !important;
+    font-size: 15px;
+  }
+  html.pb .contact .letter textarea {
+    height: 30px;
+  }
+  html.pb .contact .letter button img {
+    height: 32px;
+  }
+}
