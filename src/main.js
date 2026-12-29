@@ -26,12 +26,15 @@ window.__ST = ScrollTrigger;
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mobile = matchMedia('(max-width:860px)').matches,
-  // phone pages: upright phones get fixed full-screen pages turned by swiping (class set by the head script)
-  PP = document.documentElement.classList.contains('pp'),
+  // phone scroll: upright phones get a simple, naturally scrolling scrapbook (class set by the head script)
+  PS = document.documentElement.classList.contains('ps'),
   fine = matchMedia('(pointer:fine)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
-// Lenis gives the buttery smooth scrolling; it is paused until the loading cover finishes
-const lenis = new Lenis({lerp: 0.085, wheelMultiplier: 0.9});
+// Lenis gives the buttery smooth scrolling; it is paused until the loading cover finishes.
+// Upright phones use the browser's own scrolling instead.
+const lenis = PS
+  ? {velocity: 0, on() {}, raf() {}, start() {}, stop() {}}
+  : new Lenis({lerp: 0.085, wheelMultiplier: 0.9});
 window.__lenis = lenis;
 lenis.stop();
 lenis.on('scroll', ScrollTrigger.update);
@@ -200,8 +203,8 @@ items.forEach(it => {
   it.before(w);
   w.appendChild(it);
 });
-// phone pages: polaroids stay put (a swipe must never drag a photo around)
-if (!PP) $$('.drag').forEach(physics);
+// phone scroll: polaroids stay put (scrolling over a photo must never move it)
+if (!PS) $$('.drag').forEach(physics);
 
 // Idle flutter: items gently sway and shift with the mouse. Only items near the screen are updated (IntersectionObserver)
 const flut = $$('.drag,.stkr').map(e => ({
@@ -230,7 +233,7 @@ gsap.ticker.add(t => {
   smy += (my - smy) * 0.06;
   for (const f of flut) {
     if (!vis.has(f.e)) continue;
-    if (PP) return; // phone pages: photos stay perfectly still unless a page is being turned
+    if (PS) return; // phone scroll: photos stay perfectly still
     f.e.style.rotate = `${Math.sin(t * f.sp + f.ph) * 0.9}deg`;
     if (!mobile)
       f.e.style.translate = `${(+f.e.dataset.sx || 0) - smx * f.d * 9}px ${-smy * f.d * 7}px`;
@@ -253,17 +256,18 @@ function layoutHangs() {
 }
 const sw = hangs.map(() => ({a: 0, v: 0}));
 let lastV = 0;
-gsap.ticker.add(() => {
-  const v = lenis.velocity || 0;
-  lastV += (v - lastV) * 0.2;
-  hangs.forEach((h, i) => {
-    const s = sw[i];
-    s.v += -s.a * 0.035 - s.v * 0.06 + -lastV * 0.012;
-    s.a += s.v;
-    if (!vis.has(h)) return;
-    h.style.transform = `rotate(${s.a + Math.sin(performance.now() / 900 + i) * 1.2}deg)`;
+if (!PS)
+  gsap.ticker.add(() => {
+    const v = lenis.velocity || 0;
+    lastV += (v - lastV) * 0.2;
+    hangs.forEach((h, i) => {
+      const s = sw[i];
+      s.v += -s.a * 0.035 - s.v * 0.06 + -lastV * 0.012;
+      s.a += s.v;
+      if (!vis.has(h)) return;
+      h.style.transform = `rotate(${s.a + Math.sin(performance.now() / 900 + i) * 1.2}deg)`;
+    });
   });
-});
 hangs.forEach(h => io.observe(h));
 hangs.forEach((h, i) =>
   h.addEventListener('pointerenter', e => {
@@ -271,19 +275,26 @@ hangs.forEach((h, i) =>
   })
 );
 
-// 'Play our song' button
+// 'Play our song' button: a mini cassette; its reels spin only while the audio is playing
 const mus = $('#music'),
   mb = $('#musicBtn');
+function syncMusic() {
+  const playing = !mus.paused && !mus.ended;
+  mb.classList.toggle('on', playing);
+  mb.setAttribute('aria-pressed', String(playing));
+  mb.setAttribute('aria-label', playing ? 'Pause our song' : 'Play our song');
+  $('small', mb).textContent = playing ? 'our song ♡' : 'play our song';
+}
 mb.onclick = () => {
   if (mus.paused) {
     mus.volume = 0.5;
-    mus.play().catch(() => {});
-    mb.classList.add('on');
+    mus.play().then(syncMusic).catch(syncMusic);
   } else {
     mus.pause();
-    mb.classList.remove('on');
   }
+  syncMusic();
 };
+['play', 'pause', 'ended', 'error'].forEach(ev => mus.addEventListener(ev, syncMusic));
 // Contact form: opens the visitor's email app with the message filled in (no server). Also smooth-scrolls #anchor links
 $('#letter').addEventListener('submit', e => {
   e.preventDefault();
@@ -294,6 +305,14 @@ $$('a[href^="#"]').forEach(a =>
   a.addEventListener('click', e => {
     e.preventDefault();
     const t = $(a.getAttribute('href'));
+    if (PS) {
+      if (t) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        t.scrollIntoView({block: 'start', behavior: reduce ? 'instant' : 'smooth'});
+        history.replaceState(null, '', a.getAttribute('href'));
+      }
+      return;
+    }
     t && lenis.scrollTo(t, {duration: 1.6});
   })
 );
@@ -308,6 +327,7 @@ $$('a[href^="#"]').forEach(a =>
     box.hidden = true;
     fr.innerHTML = '';
     lenis.start();
+    if (PS) document.body.classList.remove('ps-modal');
   };
   $$('[data-yt]').forEach(a =>
     a.addEventListener('click', e => {
@@ -319,6 +339,7 @@ $$('a[href^="#"]').forEach(a =>
       out.href = a.href;
       box.hidden = false;
       lenis.stop();
+      if (PS) document.body.classList.add('ps-modal');
     })
   );
   $('.yt-x', box).onclick = close;
@@ -361,6 +382,212 @@ function popIn(scope, trig) {
   );
   docs.forEach(d => tl.add(drawPath(d), 0.8));
   return tl;
+}
+
+/* ===================== 6. PHONE SCROLL =====================
+ * Upright phones: one normal, native scrolling page. No Lenis, no pinning, no page turns.
+ * Everything stays where it is placed; each section fades in once when it first enters view. */
+function buildPhoneScroll() {
+  // torn-paper edges between the chapters
+  const sections = $$('main > section.spread');
+  sections.forEach((sec, i) => {
+    if (!i) return;
+    const edge = document.createElement('i');
+    edge.className = 'ps-torn';
+    edge.setAttribute('aria-hidden', 'true');
+    $('.sheet', sec).appendChild(edge);
+  });
+
+  // group the hero portrait and its stickers, above a separate row of two polaroids
+  const heroPics = $('#hero .pg-r');
+  const portrait = document.createElement('div');
+  portrait.className = 'ps-portrait';
+  heroPics.prepend(portrait);
+  $$('.kraftback,.hero-pic,.film,.note,.nb,.coffee,.d-arrow,.note-hand', heroPics).forEach(e =>
+    portrait.appendChild(e)
+  );
+  $('#hero h1').appendChild($('#hero .h-crown'));
+
+  // handwritten notes close their chapters instead of floating at the top
+  $('#about .sheet').appendChild($('#about .nh-ab'));
+
+  // photos can't be dragged on phones, so don't tell visitors to drag them
+  $('.mo-head .sub').textContent = 'little pieces of the mau tales ♡';
+
+  // the hero crown, title and every handwritten heading are fully visible from the start
+  $$('main svg.hw').forEach(svg => {
+    $$('tspan', svg).forEach(t => {
+      t.style.strokeDasharray = 'none';
+      t.style.strokeDashoffset = '0';
+      t.style.fillOpacity = '1';
+    });
+  });
+
+  // contact stickers: one roomy 2 x 2 grid
+  const contacts = document.createElement('div');
+  contacts.className = 'ps-contacts';
+  const cl = $('#contact .ct-side.l'),
+    cr = $('#contact .ct-side.r');
+  cl.before(contacts);
+  contacts.append(cl.children[0], cr.children[0], cl.children[1], cr.children[1]);
+  cl.remove();
+  cr.remove();
+
+  // chapter headers: a short scrapbook introduction at the start of every chapter
+  const chapters = [
+    ['hero', 'hello', 'come on in, stay a while ♡', '/img/services/coffee.webp'],
+    ['moments', 'moments', 'a peek into my favorite days ✿', '/img/about/flower1.webp'],
+    ['about', 'about me', 'the girl behind all these little stories ♡', '/img/about/flower2.webp'],
+    [
+      'services',
+      'work with me',
+      'got an idea? let’s make something lovely ✿',
+      '/img/about/flower2.webp',
+    ],
+    ['content', 'content', 'press play on my everyday adventures ♡', '/img/services/cam.webp'],
+    ['contact', 'contact', 'psst… i’d love to hear from you ✉', '/img/services/flowers.webp'],
+  ];
+  chapters.forEach(([id, name, line, sticker], i) => {
+    const sec = $('#' + id),
+      sheet = $('.sheet', sec);
+    const header = document.createElement('div');
+    header.className = 'ps-chapter';
+    const card = document.createElement('div');
+    card.className = 'ps-chapter-card';
+    const paper = document.createElement('i');
+    paper.className = 'ps-chapter-paper';
+    paper.setAttribute('aria-hidden', 'true');
+    const label =
+      $('.type', sec) && ['moments', 'about', 'services', 'content'].includes(id)
+        ? $('.type', sec)
+        : document.createElement('p');
+    label.classList.add('type', 'ps-chapter-label');
+    label.textContent = 'chapter 0' + (i + 1) + ' · ' + name;
+    // keep the whole existing label, with the chapter number printed above its name
+    const num = document.createElement('span');
+    num.className = 'ps-chapter-num';
+    num.textContent = 'chapter 0' + (i + 1);
+    const nm = document.createElement('span');
+    nm.className = 'ps-chapter-name';
+    nm.textContent = name;
+    label.replaceChildren(num, nm);
+    const note = document.createElement('p');
+    note.className = 'ps-chapter-note';
+    note.textContent = line;
+    const tape = document.createElement('i');
+    tape.className = 'tape ps-chapter-tape';
+    tape.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.className = 'ps-chapter-sticker';
+    img.src = sticker;
+    img.alt = '';
+    card.append(paper, tape, label, note, img);
+    header.append(card);
+    sheet.prepend(header);
+    sec.setAttribute('aria-label', 'chapter 0' + (i + 1) + ' · ' + name);
+  });
+
+  // services: two stacked blocks within the same continuous scroll
+  {
+    const track = $('#services .sv-track'),
+      intro = $('#services .sv-intro'),
+      line = $('#services .line'),
+      end = $('#services .sv-end');
+    const first = document.createElement('div');
+    first.className = 'ps-service-page';
+    const h1 = document.createElement('h3');
+    h1.className = 'ps-subhead';
+    h1.innerHTML = '<small>1 / 2</small>what I do';
+    intro.prepend(h1);
+    first.append(intro, line);
+
+    const divider = document.createElement('div');
+    divider.className = 'ps-service-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    divider.innerHTML = '<span>✿</span>';
+
+    end.classList.add('ps-service-page', 'ps-why');
+    const h2 = document.createElement('h3');
+    h2.className = 'ps-subhead';
+    h2.innerHTML = '<small>2 / 2</small>why work with me';
+    const why = document.createElement('p');
+    why.className = 'ps-why-text';
+    const old = $('.hand', end);
+    const cta = document.createElement('a');
+    cta.className = 'ps-collab';
+    cta.href = '#contact';
+    cta.textContent = old.textContent.trim();
+    cta.addEventListener('click', e => {
+      e.preventDefault();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('#contact').scrollIntoView({block: 'start', behavior: reduce ? 'instant' : 'smooth'});
+      history.replaceState(null, '', '#contact');
+    });
+    old.replaceWith(cta);
+    why.textContent =
+      'I’m an engineering student and lifestyle creator sharing everyday stories about travel, fashion, beauty and café hopping — open to my first collaborations with brands that feel like me.';
+    const fresh = document.createElement('p');
+    fresh.className = 'ps-why-heart';
+    fresh.textContent = 'early collabs get my full heart & attention ♡';
+    end.prepend(h2);
+    cta.before(why, fresh);
+    end.appendChild($('#services .nh-sv'));
+    track.append(first, divider, end);
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = $$(
+      [
+        '#hero .pg-l',
+        '#hero .ps-portrait',
+        '#hero .p1',
+        '#hero .p2',
+        '#moments .mo-head',
+        '#moments .collage .pol',
+        '#about .pg-l',
+        '#about .pg-r > *',
+        '#services .sv-intro',
+        '#services .hang',
+        '#services .sv-end',
+        '#content .co-l > .type',
+        '#content .co-l > h2',
+        '#content .co-stats',
+        '#content .sub-btn',
+        '#content .shorts',
+        '#content .vid',
+        '#contact .ct-head',
+        '#contact .env-wrap',
+        '#contact .ps-contacts',
+      ].join(',')
+    );
+    const fade = new IntersectionObserver(
+      entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          fade.unobserve(en.target);
+          const el = en.target;
+          el.classList.add('ps-in');
+          const done = () => el.classList.remove('ps-fade', 'ps-in');
+          el.addEventListener('animationend', done, {once: true});
+          setTimeout(done, 1500);
+        });
+      },
+      {threshold: 0.05}
+    );
+    // use an opacity-only fade: no element changes position while the visitor scrolls
+    targets.forEach(el => {
+      el.classList.add('ps-fade');
+      fade.observe(el);
+    });
+  }
+
+  const jump = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    if (t && sections.includes(t)) t.scrollIntoView({block: 'start', behavior: 'instant'});
+  };
+  window.__phoneJump = jump;
 }
 
 // build(): runs once after images/fonts load. Sets up every scroll animation and the page-turn engine.
@@ -710,9 +937,6 @@ function build() {
   const snapshot = async (sel, mode) => {
     const sec = $(sel),
       sh = $('.sheet', sec);
-    // phone pages: sections that aren't the current page are visibility:hidden; show this one while it is photographed
-    const wasOn = sec.classList.contains('pp-on');
-    if (PP && !wasOn) sec.classList.add('pp-on');
     const L = anims(sec),
       saved = L.map(o => o.a.progress());
     L.forEach(o => {
@@ -722,7 +946,6 @@ function build() {
     c.removeAttribute('style');
     const s = sh.cloneNode(true);
     L.forEach((o, i) => o.a.progress(saved[i]));
-    if (PP && !wasOn) sec.classList.remove('pp-on');
     s.style.transform = 'none';
     s.style.translate = 'none';
     s.style.visibility = 'visible';
@@ -1043,7 +1266,6 @@ function build() {
       setTimeout(nx, 600);
     });
   // --- one page turn per pair of neighbouring sections (hero>moments, moments>about, ...) ---
-  const TURNS = [];
   for (let k = 0; k < order.length - 1; k++) {
     const A = $(order[k] + ' .sheet'),
       B = $(order[k + 1] + ' .sheet'),
@@ -1312,7 +1534,6 @@ function build() {
       onLeaveBack: kill,
     });
     window.__kills.push(kill);
-    TURNS.push({make, kill, draw, A, B});
     warm.push(() => {
       if (T) return;
       const st = ScrollTrigger.getById('turn' + k);
@@ -1333,246 +1554,6 @@ function build() {
       onToggle: e => $$('.tabs a')[i].classList.toggle('act', e.isActive),
     })
   );
-  /* ===================== 6. PHONE PAGES (swipe to turn) =====================
-   * On upright phones every section is one fixed full-screen page. Nothing scrolls: a horizontal swipe
-   * (or the arrow buttons / keyboard / links) turns the page with the same 3D curl as the scroll version,
-   * driven by time instead of scroll. Photos never move while the finger is down. */
-  if (PP) {
-    const pages = order.map(s => $(s));
-    const N = pages.length;
-    const idxOf = id => order.indexOf('#' + id);
-    let cur = 0,
-      busy = false;
-    lenis.stop();
-    lenis.destroy();
-    $('.env-wrap').style.setProperty('margin-bottom', '0px', 'important');
-    // UI: arrows, dots, swipe hint
-    const ui = document.createElement('div');
-    ui.className = 'pp-ui';
-    ui.innerHTML =
-      '<button class="pp-arrow pp-prev" aria-label="Previous page">‹</button>' +
-      '<div class="pp-dots" aria-hidden="true">' +
-      pages.map(() => '<i></i>').join('') +
-      '</div><span class="pp-count"></span>' +
-      '<button class="pp-arrow pp-next" aria-label="Next page">›</button>' +
-      '<div class="pp-swipe" aria-hidden="true"><b>←</b><span>swipe</span></div>';
-    document.body.appendChild(ui);
-    const dots = $$('.pp-dots i', ui),
-      count = $('.pp-count', ui),
-      hint = $('.pp-swipe', ui);
-    let hintGone = false;
-    const hideHint = () => {
-      if (hintGone) return;
-      hintGone = true;
-      hint.classList.add('gone');
-    };
-    setTimeout(hideHint, 6500);
-    const paint = () => {
-      pages.forEach((s, i) => s.classList.toggle('pp-on', i === cur));
-      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-      count.textContent = `${cur + 1} / ${N}`;
-      $('.pp-prev', ui).disabled = cur === 0;
-      $('.pp-next', ui).disabled = cur === N - 1;
-      document.documentElement.dataset.page = pages[cur].id;
-      $$('.tabs a').forEach(a =>
-        a.classList.toggle('act', a.getAttribute('href') === '#' + pages[cur].id)
-      );
-    };
-    // reveals: play a page's pop-in animations the first time it is shown
-    const played = new Set(['#hero']);
-    const reveal = i => {
-      const sec = pages[i];
-      if (played.has('#' + sec.id)) return;
-      played.add('#' + sec.id);
-      anims(sec).forEach(o => {
-        if (!o.scrub && o.a.progress() < 1) o.a.restart();
-      });
-    };
-    // show a page without animation
-    const show = i => {
-      cur = i;
-      paint();
-      reveal(i);
-    };
-    const setHash = () => {
-      const h = cur ? '#' + pages[cur].id : location.pathname + location.search;
-      history.replaceState(null, '', h);
-    };
-    // turn from cur to target (neighbour, or jump: use the curl of the pair next to the target)
-    const go = (target, animate = true) => {
-      target = Math.max(0, Math.min(N - 1, target));
-      if (busy || target === cur) return;
-      hideHint();
-      const fwd = target > cur;
-      if (!animate) {
-        show(target);
-        setHash();
-        return;
-      }
-      // jumps over more than one page (side tab / link): a soft crossfade instead of turning an unrelated page
-      if (Math.abs(target - cur) > 1) {
-        const from = pages[cur],
-          to = pages[target];
-        busy = true;
-        to.classList.add('pp-on');
-        gsap.fromTo(
-          to,
-          {opacity: 0},
-          {
-            opacity: 1,
-            duration: 0.4,
-            onComplete: () => {
-              from.classList.remove('pp-on');
-              show(target);
-              setHash();
-              busy = false;
-            },
-          }
-        );
-        return;
-      }
-      const k = fwd ? target - 1 : target; // turn index: page k -> k+1
-      const T0 = TURNS[k];
-      busy = true;
-      document.documentElement.classList.add('pp-turning');
-      const done = () => {
-        T0.kill();
-        show(target);
-        setHash();
-        busy = false;
-        document.documentElement.classList.remove('pp-turning');
-      };
-      // make sure both pages of the pair are the ones in the textures
-      T0.make(null);
-      if (!T0.draw) return done();
-      // textures missing (still loading): simple crossfade instead of the curl
-      const probe = (() => {
-        try {
-          T0.make(null);
-        } catch (e) {}
-        return true;
-      })();
-      void probe;
-      const glOn = document.body.classList.contains('turning');
-      if (!glOn) {
-        const from = pages[cur],
-          to = pages[target];
-        to.classList.add('pp-on');
-        gsap.fromTo(
-          to,
-          {opacity: 0},
-          {
-            opacity: 1,
-            duration: 0.45,
-            onComplete: () => {
-              from.classList.remove('pp-on');
-              done();
-            },
-          }
-        );
-        return;
-      }
-      // hide pages that are not part of this turn (jumps)
-      pages.forEach((s, i) => {
-        if (i !== k && i !== k + 1) s.classList.remove('pp-on');
-      });
-      pages[k].classList.add('pp-on');
-      pages[k + 1].classList.add('pp-on');
-      const st = {p: fwd ? 0 : 1};
-      T0.draw(fwd ? 0.0001 : 0.9999);
-      gsap.to(st, {
-        p: fwd ? 1 : 0,
-        duration: 0.62,
-        ease: 'power1.inOut',
-        onUpdate: () => T0.draw(Math.min(0.9999, Math.max(0.0001, st.p))),
-        onComplete: done,
-      });
-    };
-    window.__pp = {
-      go,
-      get cur() {
-        return cur;
-      },
-      get busy() {
-        return busy;
-      },
-    };
-    // deep link
-    const fromHash = () => {
-      const i = idxOf(location.hash.slice(1));
-      return i < 0 ? 0 : i;
-    };
-    show(fromHash());
-    addEventListener('hashchange', () => go(fromHash()));
-    // links to #sections
-    $$('a[href^="#"]').forEach(a =>
-      a.addEventListener(
-        'click',
-        e => {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const i = idxOf(a.getAttribute('href').slice(1));
-          if (i >= 0) go(i);
-        },
-        true
-      )
-    );
-    $('.pp-prev', ui).onclick = () => go(cur - 1);
-    $('.pp-next', ui).onclick = () => go(cur + 1);
-    addEventListener('keydown', e => {
-      if (e.target.closest('input,textarea')) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
-    });
-    // swipe detection (pointer events, movement threshold so taps still reach links/buttons)
-    let sx = 0,
-      sy = 0,
-      st0 = 0,
-      tracking = false,
-      pid = null;
-    addEventListener(
-      'pointerdown',
-      e => {
-        if (e.pointerType === 'mouse' && e.button) return;
-        if (e.target.closest('#ytbox, .pp-ui, input, textarea')) return;
-        // one swipe = one page: a touch that starts while a page is still turning is ignored
-        if (busy) {
-          tracking = false;
-          return;
-        }
-        tracking = true;
-        pid = e.pointerId;
-        sx = e.clientX;
-        sy = e.clientY;
-        st0 = performance.now();
-      },
-      {passive: true}
-    );
-    addEventListener(
-      'pointerup',
-      e => {
-        if (!tracking || e.pointerId !== pid) return;
-        tracking = false;
-        const dx = e.clientX - sx,
-          dy = e.clientY - sy,
-          dt = performance.now() - st0;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 1200)
-          go(cur + (dx < 0 ? 1 : -1));
-        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
-          // tap on the page edge turns too (not on a link/button)
-          if (e.target.closest('a,button,input,textarea,label')) return;
-          if (sx > innerWidth - 26) go(cur + 1);
-          else if (sx < 26) go(cur - 1);
-        }
-      },
-      {passive: true}
-    );
-    addEventListener('pointercancel', () => (tracking = false));
-    // never let the document scroll (focus, anchor jumps, keyboard)
-    addEventListener('scroll', () => scrollTo(0, 0), {passive: true});
-    scrollTo(0, 0);
-  }
-
   ScrollTrigger.refresh();
   return {heroTL, heroDrop};
 }
@@ -1599,15 +1580,19 @@ async function boot() {
   await document.fonts.ready;
   await Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 6000))]);
   $$('svg.hw').forEach(buildHW);
-  const {heroTL, heroDrop} = build();
-  heroTL.progress(1);
-  heroDrop.progress(1);
-  gsap.getById('heroTxt').progress(1);
-  await new Promise(r => {
-    const t0 = Date.now(),
-      c = () => (window.__snap1 || Date.now() - t0 > 8000 ? r() : setTimeout(c, 100));
-    c();
-  });
+  if (PS) {
+    buildPhoneScroll();
+  } else {
+    const {heroTL, heroDrop} = build();
+    heroTL.progress(1);
+    heroDrop.progress(1);
+    gsap.getById('heroTxt').progress(1);
+    await new Promise(r => {
+      const t0 = Date.now(),
+        c = () => (window.__snap1 || Date.now() - t0 > 8000 ? r() : setTimeout(c, 100));
+      c();
+    });
+  }
   const cvName = $('.cv-label svg');
   const tl = gsap.timeline();
   tl.add(drawHW(cvName, 0.9), 0)
@@ -1638,12 +1623,14 @@ async function boot() {
       $('#cover').remove();
       document.body.classList.remove('loading');
       lenis.start();
+      if (PS && location.hash) window.__phoneJump();
       window.__ready = true;
     }, '+=.3');
 }
 // start everything, and keep layout correct if the window is resized
 boot();
 addEventListener('resize', () => {
+  if (PS) return; // the phone address bar showing/hiding must not re-layout anything
   layoutHangs();
   window.__spineSafe && window.__spineSafe();
   ScrollTrigger.refresh();

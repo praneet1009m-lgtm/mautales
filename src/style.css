@@ -4066,691 +4066,1778 @@ svg.hw.cd-brush text {
   }
 }
 
-/* ===== PHONE PAGES: on upright phones every section is one fixed full-screen page; swiping turns the page ===== */
-html.pp {
-  --pph: 100dvh;
-  height: var(--pph);
-  overflow: hidden;
-  overscroll-behavior: none;
+/* ===== PHONE SCROLL: upright phones scroll naturally through roomy, content-sized scrapbook chapters ===== */
+html.ps {
+  height: auto;
+  overflow-x: clip;
+  overflow-y: auto;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
-html.pp body {
-  position: fixed;
-  inset: 0;
-  height: var(--pph);
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-}
-html.pp main {
-  position: fixed;
-  inset: 0;
-  height: var(--pph);
-  overflow: hidden;
-}
-html.pp main > .washi-mq {
-  display: none;
-}
-html.pp main > section.spread,
-html.pp main > .pin-spacer {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: var(--pph) !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden;
-  visibility: hidden;
-}
-html.pp .pin-spacer > section.spread {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: var(--pph) !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-}
-html.pp main > section.spread.pp-on,
-html.pp main > .pin-spacer:has(> section.pp-on),
-html.pp main > .pin-spacer > section.pp-on {
-  visibility: visible;
-}
-html.pp main .sheet {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  overflow: hidden;
-  transform: none !important;
-}
-/* --- phone pages: HERO = intro on top, photo collage below, all on one screen --- */
-html.pp .hero .sheet {
-  display: flex;
-  flex-direction: column;
-}
-html.pp .hero .pg-l {
-  flex: 0 0 auto;
-  padding: 62px calc(7 * var(--vw)) 6px;
-}
-html.pp .hero h1 {
-  width: 62vw;
-}
-html.pp .hero .h-crown {
-  width: calc(17 * var(--vw));
-  left: 44vw;
-  top: 40px;
-}
-html.pp .hero .d-under {
-  width: 46vw;
-  top: auto;
-  bottom: 2px;
-}
-html.pp .hero .tag-l {
-  font-size: 27px;
-  margin-top: 6px;
-}
-html.pp .hero .desc {
-  font-size: 13px;
-  line-height: 1.45;
-  margin-top: 8px;
-}
-html.pp .hero .cta {
-  margin-top: 10px;
-}
-html.pp .hero .cta .stk {
-  width: 38vw;
-}
-html.pp .hero .pg-r {
-  flex: 1 1 auto;
-  height: auto !important;
-  min-height: 0;
+html.ps body {
   position: relative;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+  background-attachment: scroll;
 }
-html.pp .hero .p1 {
-  bottom: 17%;
+html.ps body.loading,
+html.ps body.ps-modal {
+  overflow: hidden;
 }
-html.pp .hero .p2 {
-  bottom: 17%;
+html.ps body.ps-modal {
+  /* keep the page from moving behind the video popup */
+  overflow-y: hidden;
 }
-html.pp .hero .cam {
-  bottom: 1.5%;
-  top: auto;
+html.ps #grain {
+  animation: none;
 }
-/* --- phone pages: ABOUT = photo on top, the letter below --- */
-html.pp .about .sheet {
-  display: flex;
-  flex-direction: column;
-}
-html.pp .about .pg-l {
-  flex: 0 0 40%;
-  height: auto !important;
+html.ps main {
   position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
 }
-html.pp .about .tab-about {
-  top: 52px;
-  width: 36vw;
+html.ps main * {
+  touch-action: pan-y pinch-zoom;
+  transition: none;
+  scroll-behavior: auto;
 }
-html.pp .about .ab-photo {
-  top: 60px;
-  width: 40vw;
-  height: 58vw;
-  left: 30vw;
+html.ps main .drag {
+  will-change: auto;
+  cursor: auto;
+  rotate: none;
 }
-html.pp .about .pg-r {
-  flex: 1 1 auto;
-  padding: 10px calc(7 * var(--vw)) 44px calc(14 * var(--vw));
+html.ps .tabs,
+html.ps #turnGL,
+html.ps .tw-sh {
+  display: none !important;
 }
-html.pp .about h2 svg {
-  width: 62vw;
-}
-html.pp .about .big {
-  font-size: 20px;
-}
-html.pp .about p:not(.big):not(.type):not(.sign) {
-  font-size: 13px;
-}
-html.pp .about .card {
-  width: 62vw;
-}
-html.pp .about .pg-l {
-  flex-basis: 37%;
-}
-html.pp .about .ab-photo {
-  top: 56px;
-  width: 36vw;
-  height: 52vw;
-  left: 32vw;
-}
-html.pp .about .pg-r {
-  padding-top: 6px;
-  padding-bottom: 8px;
-}
-html.pp .about .big {
-  font-size: 19px;
-  margin-top: 8px;
-  line-height: 1.25;
-}
-html.pp .about p:not(.big):not(.type):not(.sign) {
-  font-size: 12.5px;
-  line-height: 1.5;
-  margin-top: 6px;
-}
-html.pp .about .card {
-  width: 58vw;
-  margin-top: 8px;
-}
-html.pp .about .sign {
-  font-size: 27px !important;
-  margin-top: 4px;
-}
-html.pp .about .pg-r > .type {
-  font-size: 11px;
-}
-/* --- phone pages: SERVICES = small intro on top, the 10 service tags as a 2 x 5 grid --- */
-html.pp .services .sheet {
-  display: flex;
-  flex-direction: column;
-}
-html.pp .services .sv-track {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-html.pp .sv-intro {
-  flex: 0 0 auto;
-  padding: 58px calc(7 * var(--vw)) 0;
-}
-html.pp .sv-intro h2 svg {
-  width: 56vw;
-}
-html.pp .sv-intro .sub {
-  font-size: 19px;
-  max-width: 62vw;
-}
-html.pp .sv-mau {
+html.ps .nav {
   position: absolute;
-  right: 2vw;
-  top: 70px;
-  width: 30vw;
-  margin: 0;
+  top: 24px;
+  left: 24px;
+  right: 24px;
 }
-html.pp .sv-book {
-  display: none;
-}
-html.pp .services .line {
-  flex: 1 1 auto;
-  min-height: 0;
-}
-html.pp .services .tags {
-  height: 100%;
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 0 2vw;
-  padding: 4px 4vw 0;
-}
-html.pp .services .hang {
-  margin-top: 0 !important;
-  display: flex;
-  align-items: flex-start;
+html.ps .music {
+  min-width: 48px;
+  min-height: 44px;
   justify-content: center;
 }
-html.pp .services .hang img {
-  width: 84%;
-  height: auto;
-  max-height: 100%;
-  margin: 0 !important;
-  object-fit: contain;
-}
-html.pp .sv-end {
-  display: none;
-}
-html.pp .services .hang {
-  min-height: 0;
-  overflow: visible;
-}
-html.pp .services .hang img {
-  max-height: 100%;
-}
-html.pp .sv-end {
+
+html.ps body main > section.spread {
+  position: relative;
   display: block;
-  flex: 0 0 auto;
-  padding: 0 0 6px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  visibility: visible;
+  transform: none;
+  perspective: none;
+  scroll-margin-top: 0;
+}
+html.ps body main .sheet {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 72px 0 76px;
+  overflow: hidden;
+  transform: none;
+  transform-style: flat;
+  box-shadow: none;
+}
+html.ps body main #hero .sheet {
+  padding-top: 112px;
+}
+
+/* a small strip of the dark desk shows between chapters, with torn paper laid over it */
+html.ps body main > section.spread:not(#hero) {
+  margin-top: 0;
+  padding-top: 0;
+}
+html.ps body main .ps-torn {
+  position: absolute;
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  z-index: 55;
+  pointer-events: none;
+  background: var(--desk);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 30%,
+    96% 48%,
+    92% 35%,
+    88% 58%,
+    83% 40%,
+    79% 65%,
+    74% 42%,
+    69% 55%,
+    64% 32%,
+    60% 60%,
+    55% 44%,
+    50% 70%,
+    46% 46%,
+    41% 58%,
+    36% 34%,
+    32% 62%,
+    27% 43%,
+    22% 68%,
+    18% 40%,
+    13% 54%,
+    9% 30%,
+    5% 56%,
+    0 38%
+  );
+}
+/* the old marquee bands become still strips of washi tape */
+html.ps body main > .washi-mq {
+  margin: 0;
+  padding: 22px 18px;
+  transform: none;
+  clip-path: polygon(
+    0 8%,
+    3% 0,
+    7% 10%,
+    11% 2%,
+    16% 8%,
+    22% 0,
+    28% 9%,
+    35% 1%,
+    42% 8%,
+    50% 0,
+    57% 9%,
+    64% 1%,
+    71% 8%,
+    78% 0,
+    85% 9%,
+    91% 2%,
+    96% 8%,
+    100% 0,
+    100% 92%,
+    96% 100%,
+    91% 91%,
+    85% 99%,
+    78% 92%,
+    71% 100%,
+    64% 91%,
+    57% 99%,
+    50% 92%,
+    42% 100%,
+    35% 91%,
+    28% 99%,
+    22% 92%,
+    16% 100%,
+    11% 91%,
+    7% 99%,
+    3% 92%,
+    0 100%
+  );
   text-align: center;
 }
-html.pp .sv-end .stkr {
+html.ps body main .washi-mq .mq {
+  animation: none;
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+}
+html.ps body main .washi-mq .mq span {
+  display: block;
+  font-size: 29px;
+  line-height: 1.25;
+  white-space: normal;
+  padding: 0;
+}
+html.ps body main .washi-mq .mq span + span {
   display: none;
 }
-html.pp .sv-end .hand {
-  font-size: 22px;
+
+html.ps body main .sheet > .pg {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0 26px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
-html.pp .services .line {
-  flex: 1 1 0 !important;
-  height: auto !important;
+html.ps body main .type {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
 }
-html.pp .sv-end {
-  height: auto !important;
-  flex: 0 0 auto !important;
+html.ps body main svg.hw text {
+  fill-opacity: 1;
+  stroke: none;
 }
-/* cards keep their portrait shape: let them be taller than their row and overlap the clothespin gap of the next row */
-html.pp .services .hang img {
-  width: auto;
-  height: 118%;
+html.ps body main .tape {
+  width: 76px;
+  height: 24px;
+  top: -12px;
+  margin-left: -38px;
+}
+html.ps body main .pol {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  padding: 9px 9px 40px;
+  background-color: #fbf7ee;
+}
+html.ps body main .pol figcaption {
+  bottom: 8px;
+  font-size: 21px;
+  line-height: 1.15;
+}
+html.ps body main .stkr,
+html.ps body main .doo {
+  pointer-events: none;
+}
+html.ps body main .stk:hover img,
+html.ps body main .strip .fr:hover img {
+  transform: none;
+}
+html.ps body main .sub-btn:hover {
+  scale: none;
+}
+html.ps body main .vid:hover .play {
+  scale: none;
+}
+
+/* hero */
+html.ps body main #hero .doo,
+html.ps body main #hero .scroll-hint {
+  display: none;
+}
+html.ps body main #hero .type {
+  margin: 0 0 12px;
+}
+html.ps body main #hero h1 {
+  position: relative;
+  width: 72%;
+  margin: 0 0 4px;
+}
+html.ps body main #hero .h-crown {
+  position: absolute;
+  left: 72%;
+  top: -44%;
+  width: 38%;
+}
+html.ps body main #hero .d-under {
+  position: relative;
+  display: block;
+  inset: auto;
+  width: 56%;
+  height: 20px;
+  margin: 0 0 22px;
+}
+html.ps body main #hero .tag-l {
+  font-size: clamp(34px, 9.6vw, 44px);
+  line-height: 1.16;
+  margin: 0;
+}
+html.ps body main #hero .desc {
+  max-width: none;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+html.ps body main #hero .cta {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 32px;
+}
+html.ps body main #hero .cta .stk {
+  width: calc((100% - 22px) / 2);
+  min-width: 0;
+  height: auto;
+}
+html.ps body main #hero .cta .stk img {
+  width: 100%;
+  height: auto;
+}
+html.ps body main #hero .pg-r {
+  margin-top: 56px;
+  height: auto;
+}
+html.ps body main #hero .ps-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.16;
+  margin-bottom: 42px;
+}
+html.ps body main #hero .kraftback {
+  left: 17%;
+  top: 10%;
+  width: 65%;
+  height: 84%;
+  transform: rotate(4deg);
+}
+html.ps body main #hero .hero-pic {
+  left: 18%;
+  top: 1%;
+  width: 64%;
+  height: 98%;
+  margin: 0;
+  transform: rotate(-2deg);
+}
+html.ps body main #hero .hero-pic .tape {
+  width: 70px;
+  margin: 0;
+}
+html.ps body main #hero .film {
+  right: 2%;
+  top: 4%;
+  width: 23%;
+  height: auto;
+  transform: rotate(6deg);
+}
+html.ps body main #hero .nb {
+  left: 0;
+  top: 20%;
+  width: 30%;
+  height: auto;
+  transform: rotate(-8deg);
+}
+html.ps body main #hero .note {
+  right: 0;
+  top: 62%;
+  width: 29%;
+  height: auto;
+  transform: rotate(5deg);
+}
+html.ps body main #hero .coffee {
+  display: none;
+}
+html.ps body main #hero .pg-r > .pol {
+  display: inline-block;
+  vertical-align: top;
+  width: calc((100% - 26px) / 2);
+  aspect-ratio: 1 / 1.12;
+  z-index: 2;
+}
+html.ps body main #hero .p1 {
+  transform: rotate(-3deg);
+}
+html.ps body main #hero .p2 {
+  margin-left: 26px;
+  transform: rotate(3deg);
+}
+html.ps body main #hero .cam {
+  display: none;
+}
+
+/* moments: a loose but orderly two-column album */
+html.ps body main #moments .doo {
+  display: none;
+}
+html.ps body main #moments .mo-head {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: calc(100% - 52px);
+  margin: 0 26px 54px;
+  padding: 26px 20px 22px;
+  transform: rotate(-1deg);
+}
+html.ps body main #moments .mo-head h2 svg {
+  width: 100%;
+  height: auto;
+  margin: 12px 0 14px;
+}
+html.ps body main #moments .mo-head .sub {
+  font-size: 23px;
+  line-height: 1.2;
+}
+html.ps body main #moments .collage {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  padding: 0 26px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+html.ps body main #moments .collage .cw {
+  display: block !important;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  pointer-events: auto;
+  transform: none !important;
+}
+html.ps body main #moments .collage .pol {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.86;
+  margin: 0;
+  transform: rotate(-2deg);
+}
+html.ps body main #moments .collage .cw:nth-child(even) .pol {
+  transform: rotate(2deg);
+}
+/* nine photos: the first three form two portraits and one wide photo; keep rows balanced */
+html.ps body main #moments .collage .cw:first-child {
+  grid-column: 1 / -1;
+}
+html.ps body main #moments .collage .cw:first-child .pol {
+  aspect-ratio: 1.28;
+  width: 100%;
+}
+html.ps body main #moments .collage .cw:has(.s) {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+/* stickers sit together in their own row below all photos */
+html.ps body main #moments .collage .cw:has(.s) {
+  /* overwritten by the three-column sticker placement below */
+}
+html.ps body main #moments .mo-hint {
+  display: none;
+}
+
+/* about */
+html.ps body main #about .st-ab,
+html.ps body main #about .d-under2,
+html.ps body main #about .d-loop,
+html.ps body main #about .ab-fl2 {
+  display: none;
+}
+html.ps body main #about .pg-l {
+  display: block;
+  height: auto;
+  padding: 0 26px 40px;
+}
+html.ps body main #about .tab-about {
+  position: relative;
+  inset: auto;
+  width: min(62%, 220px);
+  height: auto;
+  margin: 0 0 24px;
+  transform: rotate(-4deg);
+}
+html.ps body main #about .ps-about-photo {
+  position: relative;
+  width: 100%;
+}
+html.ps body main #about .ab-photo {
+  position: relative;
+  inset: auto;
+  width: 78%;
+  max-width: 360px;
+  height: auto;
   max-height: none;
+  aspect-ratio: 533 / 800;
+  margin: 0 auto;
+  transform: rotate(2deg);
 }
-html.pp .services .hang {
-  align-items: flex-start;
+html.ps body main #about .ab-cam {
+  left: 18px;
+  top: auto;
+  bottom: 70px;
+  width: 20%;
+  z-index: 3;
 }
-html.pp .services .tags {
-  padding-bottom: 34px;
+html.ps body main #about .ab-fl {
+  left: auto;
+  right: 8px;
+  top: auto;
+  bottom: 38px;
+  width: 25%;
+  z-index: 3;
 }
-/* --- phone pages: CONTENT = channel intro + shorts (one row that fits) + latest videos, all on one screen --- */
-html.pp .content .sheet {
+html.ps body main #about .ab-tag2 {
+  display: none;
+}
+html.ps body main #about .pg-r {
+  padding: 32px 26px 4px 42px;
+  max-width: 640px;
+}
+html.ps body main #about .pg-r.lined::before {
+  left: 22px;
+}
+html.ps body main #about .pg-l.lined {
+  background: none;
+}
+html.ps body main #about h2 svg {
+  width: 88%;
+  height: auto;
+  margin: 12px 0 0;
+}
+html.ps body main #about .big {
+  font-size: 27px;
+  line-height: 1.32;
+  margin-top: 26px;
+  max-width: none;
+}
+html.ps body main #about p:not(.big):not(.type):not(.sign) {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 20px;
+  max-width: none;
+}
+html.ps body main #about .card {
+  width: 88%;
+  height: auto;
+  margin: 26px auto 0;
+  transform: rotate(-1.5deg);
+}
+html.ps body main #about .sign {
+  font-size: 29px !important;
+  line-height: 1.2;
+  margin-top: 22px;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+html.ps body main #about .nh-ab {
+  display: block;
+  position: relative;
+  inset: auto;
+  padding: 30px 26px 0;
+  text-align: center;
+  font-size: 25px;
+}
+
+/* services */
+html.ps body main #services .sr-sv {
+  display: none;
+}
+html.ps body main #services .sv-track {
+  position: relative;
+  inset: auto;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  height: auto;
 }
-html.pp .content .co-l {
-  flex: 0 0 auto;
-  padding: 56px calc(6 * var(--vw)) 0;
-}
-html.pp .content .co-l h2 svg {
-  width: 52vw;
-}
-html.pp .content .co-l .sub {
-  font-size: 19px;
-}
-html.pp .content .sub-btn {
-  margin-top: 10px;
-  font-size: 21px;
-}
-html.pp .content .shorts {
-  margin-top: 10px;
-}
-html.pp .content .strip {
-  overflow: visible;
+html.ps body main #services .sv-intro {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: auto;
+  padding: 0 26px 48px;
+  column-gap: 18px;
+  align-items: center;
 }
-html.pp .content .strip .fr {
-  flex: none;
-  width: auto;
-  max-height: none;
+html.ps body main #services .sv-intro > :not(.sv-mau):not(.sv-book):not(.sv-pen) {
+  grid-column: 1 / -1;
 }
-html.pp .content .co-r {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 6px calc(5 * var(--vw)) 40px;
-  gap: 6px 4vw;
-  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+html.ps body main #services .sv-intro h2 svg {
+  width: 88%;
+  height: auto;
+  margin: 12px 0 8px;
 }
-html.pp .content .co-r .vid {
-  min-height: 0;
+html.ps body main #services .sv-intro .sub {
+  max-width: none;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-top: 12px;
 }
-html.pp .content .co-r {
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  padding-bottom: 6px;
+html.ps body main #services .sv-mau {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 4;
+  z-index: 0;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  justify-self: end;
+  margin: 32px 0 0;
+  transform: rotate(3deg);
 }
-html.pp .content .co-r .vid .ph {
-  aspect-ratio: 16/8.2;
+html.ps body main #services .sv-book {
+  display: block;
+  position: relative;
+  inset: auto;
+  grid-column: 1;
+  grid-row: 4;
+  width: 78%;
+  height: auto;
+  justify-self: center;
+  margin-top: 32px;
+  transform: rotate(-7deg);
 }
-html.pp .content .vid .cap {
-  padding-top: 3px;
+html.ps body main #services .sv-pen {
+  display: none;
 }
-html.pp .content .vid .cap strong {
-  font-size: 16px;
+html.ps body main #services .nh-sv {
+  display: block;
+  position: relative;
+  inset: auto;
+  padding: 0 26px;
+  margin-bottom: 22px;
+  text-align: center;
+  font-size: 28px;
+  color: #fff6e6;
 }
-html.pp .content .vid .cap small {
-  font-size: 12px;
+html.ps body main #services .line {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-html.pp .content .vid .meta {
-  font-size: 8px;
+html.ps body main #services .string {
+  display: none;
 }
-html.pp .content .co-latest {
-  font-size: 22px;
-  margin-bottom: 0;
+html.ps body main #services .tags {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  padding: 0 26px;
 }
-html.pp .content .co-stats {
-  margin-top: 8px;
+html.ps body main #services .hang {
+  position: relative;
+  inset: auto !important;
+  width: 100%;
+  margin: 0 !important;
+  transform: rotate(-1.5deg) !important;
 }
-html.pp .content .strip .fr span {
-  font-size: 8px;
+html.ps body main #services .hang:nth-child(even) {
+  transform: rotate(1.5deg) !important;
+}
+html.ps body main #services .hang img {
+  position: relative;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin: -24% 0 -22% -6%;
+}
+html.ps body main #services .hang .pin {
+  top: 5px;
+  width: 14px;
+  height: 38px;
+  margin-left: -7px;
+}
+html.ps body main #services .hang .pin::after {
+  left: 5px;
+  top: 14px;
+}
+html.ps body main #services .sv-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  padding: 56px 26px 0;
+  gap: 28px;
+}
+html.ps body main #services .sv-end .stkr {
+  position: relative;
+  inset: auto;
+  width: 82%;
+  max-width: 340px;
+  height: auto;
+  transform: rotate(-2deg);
+}
+html.ps body main #services .sv-end .hand {
+  font-size: 34px;
+  text-align: center;
+}
+html.ps body main #services .sv-prog {
+  display: none;
+}
+
+/* content */
+html.ps body main #content .sr-co {
+  display: none;
+}
+html.ps body main #content .co-l h2 svg {
+  width: 78%;
+  height: auto;
+  margin: 12px 0 0;
+}
+html.ps body main #content .co-l .sub {
+  max-width: none;
+  font-size: 25px;
+  line-height: 1.22;
+  margin-top: 18px;
+}
+html.ps body main #content .co-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: calc(100% - 6px);
+  margin: 30px 3px 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  transform: rotate(-1deg);
+  align-items: center;
+}
+html.ps body main #content .co-stats span {
+  padding: 14px 5px;
+}
+html.ps body main #content .co-stats b {
+  font-size: 32px;
+  margin-bottom: 3px;
+}
+html.ps body main #content .co-stats .hd {
   letter-spacing: 0;
-  white-space: nowrap;
+  font-size: 11px;
+  overflow-wrap: anywhere;
 }
-html.pp .content .co-l h2 svg {
-  width: 46vw;
+html.ps body main #content .sub-btn {
+  position: relative;
+  inset: auto;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 52px;
+  margin: 30px auto 0;
+  padding: 12px 24px 12px 20px;
+  font-size: 26px;
+  transform: rotate(-1.5deg);
 }
-html.pp .content .shorts {
-  margin-top: 6px;
+html.ps body main #content .nh-co {
+  display: none;
 }
-html.pp .content .co-r .vid .ph {
-  aspect-ratio: 16/7.4;
+html.ps body main #content .shorts {
+  position: relative;
+  inset: auto;
+  margin-top: 52px;
+  padding: 0;
 }
-html.pp .content .vid .cap strong {
-  font-size: 15px;
-  line-height: 1;
+html.ps body main #content .shorts .lbl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 32px;
+  margin-bottom: 18px;
 }
-/* --- phone pages: CONTACT = title, opened letter with the envelope tucked behind it, contact stickers, footer --- */
-html.pp .contact .sheet {
-  padding: 54px 0 0 !important;
-  justify-content: flex-start;
+html.ps body main #content .shorts .lbl small {
+  margin: 0;
+  font-size: 22px;
 }
-html.pp .contact .ct-head {
-  width: 62vw;
-  flex: 0 0 auto;
+html.ps body main #content .strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+  padding: 24px 12px;
+  overflow: visible;
+  transform: none;
 }
-html.pp .contact .env-wrap {
-  position: relative !important;
-  left: auto;
+html.ps body main #content .strip .fr {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 14;
+  max-height: none;
+  min-width: 0;
+}
+html.ps body main #content .strip .fr span {
+  font-size: 11px;
+  padding: 14px 2px 5px;
+}
+html.ps body main #content .co-r {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  margin-top: 56px;
+  padding: 0 26px;
+}
+html.ps body main #content .co-latest {
+  position: relative;
+  inset: auto;
+  font-size: 34px;
+  margin: 0 0 2px;
+  transform-origin: left center;
+}
+html.ps body main #content .co-r .vid {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 10px 10px 14px;
+  margin: 0;
+  transform: rotate(-0.8deg);
+}
+html.ps body main #content .co-r .vid:nth-of-type(even) {
+  transform: rotate(0.8deg);
+}
+html.ps body main #content .vid .play {
+  transform: none;
+  z-index: 2;
+}
+html.ps body main #content .vid .cap {
+  padding: 14px 6px 2px;
+}
+html.ps body main #content .vid .cap strong {
+  font-size: 28px;
+  line-height: 1.1;
+}
+html.ps body main #content .vid .cap small {
+  font-size: 21px;
+  line-height: 1.2;
+  margin-top: 5px;
+}
+html.ps body main #content .vid .meta {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  margin-top: 10px;
+}
+html.ps body main #content .v1::after {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 19px;
+  right: -8px;
+  top: -16px;
+  z-index: 4;
+}
+
+/* contact */
+html.ps body main #contact .sheet {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+html.ps body main #contact .ct-head {
+  position: relative;
+  inset: auto;
+  order: 0;
+  width: calc(100% - 60px);
+  max-width: 440px;
+  margin: 0 auto 40px;
+  transform: rotate(-2deg);
+}
+html.ps body main #contact .env-wrap {
+  position: relative;
+  inset: auto;
+  order: 1;
+  width: calc(100% - 52px);
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto !important;
+  padding: 18px 0 14px;
+  transform: none;
+  perspective: none;
+}
+html.ps body main #contact .env {
+  position: relative;
+  inset: auto;
+  display: block;
+  transform-style: flat;
+  padding: 0 14px 0;
+}
+html.ps body main #contact .env-back {
   top: auto;
-  width: 88vw;
-  height: 58vw !important;
-  margin: 160px auto 0 !important;
-  flex: 0 0 auto;
-  transform: none !important;
+  height: 180px;
 }
-html.pp .contact .letter {
-  height: 150% !important;
-  padding: 12px 16px;
-  font-size: 19px;
-  gap: 3px;
-  transform: none !important;
-  top: -150px !important;
-  height: 372px !important;
-  clip-path: none !important;
+html.ps body main #contact .letter {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  z-index: 7;
+  padding: 28px 22px 22px;
+  gap: 22px;
+  font-size: 25px;
+  transform: none;
+  clip-path: none;
 }
-html.pp .contact .letter .to {
-  font-size: 27px;
+html.ps body main #contact .letter .to {
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 4px;
 }
-html.pp .contact .letter input,
-html.pp .contact .letter textarea {
-  font-size: 19px;
+html.ps body main #contact .letter label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  line-height: 1.1;
 }
-html.pp .contact .letter textarea {
-  min-height: 0;
+html.ps body main #contact .letter input,
+html.ps body main #contact .letter textarea {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  font-size: 25px;
+  padding: 5px 4px;
+  touch-action: auto;
 }
-html.pp .contact .env-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
+html.ps body main #contact .letter input {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
 }
-html.pp .contact .seal {
+html.ps body main #contact .letter textarea {
+  min-height: 102px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+html.ps body main #contact .letter input::placeholder,
+html.ps body main #contact .letter textarea::placeholder {
+  color: rgba(58, 36, 24, 0.55);
+}
+html.ps body main #contact .letter button {
+  width: 190px;
+  margin-top: 4px;
+  transform: none;
+}
+html.ps body main #contact .env-front {
+  position: relative;
+  inset: auto;
+  display: block;
+  height: 86px;
+  margin: -24px -14px 0;
+  z-index: 8;
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+}
+html.ps body main #contact .env-flap {
+  display: none;
+}
+html.ps body main #contact .seal {
+  position: absolute;
+  left: auto;
+  right: 14%;
+  top: auto;
+  bottom: 24px;
+  width: 48px;
+  z-index: 9;
+}
+html.ps body main #contact .ps-contacts {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  width: calc(100% - 64px);
+  max-width: 520px;
+  margin: 48px auto 0;
+}
+html.ps body main #contact .ps-contacts > * {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+html.ps body main #contact .ps-contacts > :nth-child(odd) {
+  transform: rotate(-3deg);
+}
+html.ps body main #contact .ps-contacts > :nth-child(even) {
+  transform: rotate(3deg);
+}
+html.ps body main #contact .ps-contacts img {
+  width: 100%;
+  height: auto;
+}
+html.ps body main #contact .ct-phone {
+  order: 3;
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 82px;
+  height: auto;
+  margin: 36px auto 0;
+}
+html.ps body main #contact footer {
+  order: 4;
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 48px;
+  padding: 36px 24px calc(40px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+html.ps body main #contact footer a {
+  padding: 10px 12px;
+}
+
+/* one-time gentle fade; opacity only, so nothing shifts */
+@keyframes psFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html.ps body main .ps-fade {
   opacity: 0;
 }
-html.pp .contact .ct-side {
-  margin-top: 6px !important;
+html.ps body main .ps-in {
+  animation: psFade 0.65s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ps body main .ps-fade,
+  html.ps body main .ps-in {
+    opacity: 1;
+    animation: none;
+  }
+}
+@media (min-width: 641px) {
+  html.ps body main #moments .mo-head {
+    max-width: 588px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* moments: six tracks let the three stickers share one row under the nine photos */
+html.ps body main #moments .collage {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 24px;
+}
+html.ps body main #moments .collage .cw {
+  grid-column: span 3;
+}
+html.ps body main #moments .collage .cw:first-child {
+  grid-column: 1 / -1;
+}
+html.ps body main #moments .collage .cw:has(.s) {
+  grid-column: span 2;
+}
+html.ps body main #moments .collage .s {
+  position: relative;
+  inset: auto;
+  width: 76%;
+  max-width: 110px;
+  height: auto;
+  margin: 0;
+}
+html.ps body main #moments .collage .s[src*='heart'] {
+  width: 140%;
+  max-width: none;
+}
+
+/* refinement: balanced rows and slightly tighter, still roomy, spacing */
+html.ps body main .sheet {
+  padding-top: 60px;
+  padding-bottom: 64px;
+}
+html.ps body main #hero .sheet {
+  padding-top: 104px;
+}
+html.ps body main #hero .h-crown {
+  width: 145px;
+  left: auto;
+  right: -35%;
+  top: -38px;
+  margin-left: 0;
+}
+html.ps body main #hero .pg-r {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 26px;
+  margin-top: 48px;
+}
+html.ps body main #hero .ps-portrait {
+  grid-column: 1 / -1;
+  aspect-ratio: 1 / 1.08;
+  margin-bottom: 0;
+}
+html.ps body main #hero .pg-r > .pol {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+html.ps body main #about .nh-ab {
+  padding: 30px 26px 0;
+}
+html.ps body main #about .sign {
+  font-size: 26px !important;
+}
+html.ps body main #about .ab-photo {
+  width: 72%;
+}
+html.ps body main #about .card {
+  margin-top: 10px;
+  margin-bottom: -12px;
+}
+html.ps body main #services .nh-sv {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+html.ps body main #content .strip {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+html.ps body main #content .strip .fr {
+  grid-column: span 2;
+}
+html.ps body main #content .strip .fr:last-child {
+  grid-column: 3 / span 2;
+}
+html.ps body main #contact .ct-phone {
+  display: none;
+}
+html.ps body main #contact footer {
+  margin-top: 52px;
+}
+html.ps body main #services .sv-end {
+  gap: 20px;
+  padding-top: 44px;
+}
+html.ps body main #hero .hero-pic .t1 {
+  top: 9%;
+  left: 8%;
+}
+html.ps body main #about .card {
+  width: 100%;
+}
+html.ps body main #about .ab-fl {
+  right: 14px;
+}
+html.ps body main #about .nh-ab {
+  width: calc(100% - 52px);
+  margin: 0 26px;
+  padding: 30px 0 0;
+}
+
+/* chapter headers */
+html.ps body main .sheet {
+  padding-top: 30px;
+}
+html.ps body main #hero .sheet {
+  padding-top: 92px;
+}
+html.ps body main .ps-chapter {
+  --chapter: rgba(232, 170, 160, 0.8);
+  position: relative;
+  z-index: 3;
+  order: -1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  padding: 12px 26px 8px;
+  display: flex;
+  align-items: center;
+}
+html.ps body main .ps-chapter-card {
+  position: relative;
+  width: 100%;
+  height: 32svh;
+  min-height: 220px;
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  flex: 0 0 auto;
+  align-items: center;
+  text-align: center;
+  padding: 24px 24px;
+  transform: rotate(-0.8deg);
+  filter: drop-shadow(0 8px 10px rgba(40, 20, 5, 0.18));
 }
-html.pp .contact .ct-side.l {
-  margin-top: 4px !important;
+html.ps body main .ps-chapter-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--noise), #fff8e9;
+  background-size: 220px, cover;
+  clip-path: polygon(
+    1% 2%,
+    8% 0,
+    15% 2%,
+    23% 0%,
+    32% 2%,
+    41% 0,
+    50% 2%,
+    60% 0%,
+    69% 2%,
+    78% 0,
+    87% 2%,
+    94% 0,
+    99% 2%,
+    100% 12%,
+    98.5% 23%,
+    100% 35%,
+    98.7% 48%,
+    100% 60%,
+    98.6% 73%,
+    100% 86%,
+    99% 98%,
+    90% 100%,
+    81% 98%,
+    72% 100%,
+    62% 98%,
+    52% 100%,
+    42% 98%,
+    32% 100%,
+    22% 98%,
+    12% 100%,
+    1% 98%,
+    0 87%,
+    1.4% 75%,
+    0 63%,
+    1.3% 50%,
+    0 37%,
+    1.4% 24%,
+    0 12%
+  );
 }
-html.pp .contact .ct-side > * {
-  width: 40vw;
+html.ps body main .ps-chapter-paper::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(107, 74, 54, 0.35);
 }
-html.pp .contact .ct-side.r > * {
-  width: 34vw;
+html.ps body main #moments .ps-chapter {
+  --chapter: rgba(169, 195, 214, 0.85);
 }
-html.pp .contact .ct-side.r {
-  margin-top: 0 !important;
+html.ps body main #about .ps-chapter {
+  --chapter: rgba(169, 185, 132, 0.85);
 }
-html.pp .contact footer {
-  margin-top: 4px;
-  padding: 4px 3vw 6px;
-  gap: 2px;
+html.ps body main #services .ps-chapter {
+  --chapter: rgba(233, 196, 106, 0.9);
 }
-html.pp .contact .letter textarea {
-  height: 64px;
+html.ps body main #content .ps-chapter {
+  --chapter: rgba(217, 167, 199, 0.85);
 }
-html.pp .contact .letter button img {
-  height: 52px;
-  width: auto;
+html.ps body main #contact .ps-chapter {
+  --chapter: rgba(168, 195, 214, 0.9);
 }
-html.pp .contact .env-wrap {
-  margin-bottom: 0 !important;
+html.ps body main .ps-chapter .tape.ps-chapter-tape {
+  width: 104px;
+  height: 28px;
+  top: -13px;
+  margin-left: -52px;
+  background: var(--chapter);
+  z-index: 3;
 }
-html.pp .contact .letter {
-  z-index: 7;
+html.ps body main .ps-chapter .ps-chapter-label {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  font-family: var(--hand);
+  font-size: clamp(43px, 12vw, 55px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink);
+  overflow-wrap: normal;
 }
-/* phone pages: bottom pager (arrows + dots + counter) and the one-time swipe hint */
-html.pp .pp-ui {
-  position: fixed;
+html.ps body main .ps-chapter-title {
+  display: none;
+}
+html.ps body main .ps-chapter-num {
+  display: block;
+  margin-bottom: 10px;
+  font: 12px/1.4 var(--type);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+html.ps body main .ps-chapter-name {
+  display: block;
+}
+html.ps body main .ps-chapter-note {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 0;
+  max-width: 90%;
+  font: 26px/1.15 var(--hand);
+  color: var(--wine);
+}
+html.ps body main .ps-chapter-sticker {
+  position: absolute;
+  z-index: 4;
+  right: -20px;
+  bottom: -24px;
+  width: 86px;
+  height: auto;
+  transform: rotate(12deg);
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 3px rgba(40, 20, 5, 0.25));
+}
+html.ps body main #hero .ps-chapter-sticker {
+  width: 130px;
+  right: -40px;
+  bottom: -42px;
+}
+html.ps body main #moments .ps-chapter-sticker {
+  width: 100px;
+  right: -27px;
+}
+html.ps body main #about .ps-chapter-sticker {
+  width: 65px;
+  right: -12px;
+  bottom: -30px;
+}
+html.ps body main #services .ps-chapter-sticker,
+html.ps body main #contact .ps-chapter-sticker {
+  width: 130px;
+  right: -40px;
+  bottom: -43px;
+}
+html.ps body main #services .sv-intro > h2 {
+  display: none;
+}
+
+/* services in two stacked blocks */
+html.ps body main #services .ps-service-page {
+  width: 100%;
+}
+html.ps body main #services .ps-subhead {
+  margin: 0;
+  text-align: center;
+  font: 700 48px/1 var(--hand);
+  color: #fff6e6;
+}
+html.ps body main #services .ps-subhead small {
+  display: block;
+  margin-bottom: 10px;
+  font: 11px/1.4 var(--type);
+  letter-spacing: 0.18em;
+  color: #3a2418;
+}
+html.ps body main #services .sv-intro {
+  display: grid;
+  padding-bottom: 24px;
+}
+html.ps body main #services .sv-intro .sub {
+  text-align: center;
+  margin-top: 18px;
+}
+html.ps body main #services .tags {
+  row-gap: 28px;
+  column-gap: 24px;
+}
+html.ps body main #services .ps-service-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 64px 26px 52px;
+  color: #fff6e6;
+  font-size: 26px;
+}
+html.ps body main #services .ps-service-divider::before,
+html.ps body main #services .ps-service-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed rgba(255, 246, 230, 0.65);
+}
+html.ps body main #services .sv-end.ps-why {
+  width: calc(100% - 40px);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 22px 36px;
+  gap: 28px;
+  background: var(--noise), #fbf2df;
+  background-size: 220px, cover;
+  box-shadow: 0 10px 24px rgba(40, 20, 5, 0.2);
+  order: 0;
+  position: relative;
+}
+html.ps body main #services .ps-why .ps-subhead {
+  color: var(--ink);
+}
+html.ps body main #services .ps-why .ps-subhead small {
+  color: var(--ink2);
+}
+html.ps body main #services .ps-why > .stkr {
+  width: 100%;
+  max-width: 320px;
+}
+html.ps body main #services .ps-why-text {
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: center;
+  color: var(--ink2);
+}
+html.ps body main #services .ps-collab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 26px;
+  background: var(--wine);
+  color: #fff8e9;
+  border: 4px solid #fff;
+  border-radius: 40px;
+  box-shadow: 0 6px 14px rgba(40, 20, 5, 0.22);
+  font: 700 28px/1 var(--hand);
+  transform: rotate(-1deg);
+}
+html.ps body main #services .sv-mau,
+html.ps body main #services .sv-book {
+  grid-row: 3;
+}
+
+html.ps body main #hero .ps-chapter-sticker {
+  width: 94px;
+  right: -14px;
+  bottom: -22px;
+}
+html.ps body main #services .ps-chapter-sticker,
+html.ps body main #contact .ps-chapter-sticker {
+  width: 64px;
+  right: -10px;
+  bottom: -34px;
+}
+html.ps body main .ps-chapter-note {
+  max-width: 100%;
+  font-size: 25px;
+}
+html.ps body main #services .ps-why .nh-sv {
+  font-size: 23px;
+  color: var(--ink2);
+}
+
+html.ps body main #services .ps-why-heart {
+  font: 700 30px/1.15 var(--hand);
+  text-align: center;
+  color: var(--wine);
+  transform: rotate(-1deg);
+}
+
+/* ===== music toggle: a mini cassette, on both phone and desktop ===== */
+header.nav #musicBtn.music {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 158px;
+  min-width: 0;
+  height: 98px;
+  min-height: 0;
+  padding: 0;
+  border: 1.5px solid #a87965;
+  border-radius: 11px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(160deg, #f7ded3, #edc6b9);
+  color: var(--ink);
+  transform: rotate(2deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -3px 0 rgba(137, 85, 62, 0.16),
+    0 2px 3px rgba(40, 20, 5, 0.2),
+    0 8px 16px -4px rgba(40, 20, 5, 0.38);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+header.nav #musicBtn .cas-label {
+  position: absolute;
+  inset: 9px 11px 17px;
+  display: block;
+  border-radius: 4px;
+  background: #fff8e9;
+  box-shadow: 0 1px 2px rgba(80, 45, 25, 0.2);
+  overflow: hidden;
+}
+header.nav #musicBtn .cas-label::before {
+  content: '';
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 40px;
-  z-index: 85;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  pointer-events: none;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: 4px;
+  background: linear-gradient(90deg, #dca49b 0 34%, #e9c98c 34% 67%, #b5c49d 67% 100%);
 }
-html.pp .pp-arrow {
-  pointer-events: auto;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(80, 50, 25, 0.35);
-  background: rgba(255, 250, 238, 0.82);
-  color: #5a3a22;
-  font: 600 24px/28px var(--serif);
-  box-shadow: 0 2px 6px rgba(40, 20, 5, 0.25);
-  padding: 0 0 3px;
-}
-html.pp .pp-arrow:disabled {
-  opacity: 0.3;
-}
-html.pp .pp-dots {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-html.pp .pp-dots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(70, 42, 20, 0.28);
-  transition:
-    transform 0.25s,
-    background 0.25s;
-}
-html.pp .pp-dots i.on {
-  background: #8a2e28;
-  transform: scale(1.35);
-}
-html.pp .pp-count {
-  font: 12px var(--type);
-  color: rgba(58, 36, 24, 0.75);
-  min-width: 34px;
-}
-html.pp .pp-swipe {
+header.nav #musicBtn small {
   position: absolute;
-  right: 54px;
-  bottom: 44px;
-  font: 22px var(--hand);
-  color: #6b3a2a;
+  top: 1px;
+  left: 7px;
+  display: block;
+  margin: 0;
+  font: 700 18px/21px var(--hand);
+  color: var(--ink);
+  white-space: nowrap;
+}
+header.nav #musicBtn .cas-state {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 13px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+}
+header.nav #musicBtn .cas-play {
+  font: 8px/1 var(--sans);
+}
+header.nav #musicBtn .cas-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+header.nav #musicBtn .cas-eq i {
+  display: block;
+  width: 2.5px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--wine);
+  transform-origin: bottom;
+  animation: casEq 0.7s ease-in-out infinite alternate;
+}
+header.nav #musicBtn .cas-eq i:nth-child(2) {
+  animation-delay: -0.25s;
+}
+header.nav #musicBtn .cas-eq i:nth-child(3) {
+  animation-delay: -0.5s;
+}
+header.nav #musicBtn .cas-window {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 9px;
+  height: 35px;
   display: flex;
-  gap: 6px;
   align-items: center;
-  background: rgba(255, 250, 238, 0.7);
-  padding: 0 10px;
-  border-radius: 14px;
-  transition: opacity 0.5s;
-  animation: ppnudge 1.4s ease-in-out infinite;
+  justify-content: space-between;
+  padding: 0 5px;
+  border-radius: 20px;
+  border: 1px solid rgba(80, 48, 32, 0.45);
+  background: linear-gradient(160deg, #493329, #2e211b);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
 }
-html.pp .pp-swipe.gone {
-  opacity: 0;
+header.nav #musicBtn .cas-window::before,
+header.nav #musicBtn .cas-window::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 3px;
+  border-top: 1.5px solid #a47a56;
 }
-@keyframes ppnudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-8px);
-  }
+header.nav #musicBtn .cas-window::after {
+  top: auto;
+  bottom: 3px;
 }
-html.pp:not([data-page='hero']) .pp-swipe {
+header.nav #musicBtn .cas-tape {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 23%;
+  height: 60%;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 248, 233, 0.25);
+}
+header.nav #musicBtn .reel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 50%;
+  animation: casSpin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+header.nav #musicBtn .reel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+header.nav #musicBtn.on .reel {
+  animation-play-state: running;
+}
+header.nav #musicBtn.on .cas-play {
   display: none;
 }
-/* phone pages on short screens (e.g. 360x740): tighten vertical spacing a little */
-html.pp .hero .cam {
-  bottom: 4.5%;
+header.nav #musicBtn.on .cas-eq {
+  display: flex;
 }
-@media (max-height: 790px) {
-  html.pp .hero .pg-l {
-    padding-top: 54px;
-  }
-  html.pp .hero h1 {
-    width: 56vw;
-  }
-  html.pp .hero .desc {
-    font-size: 12px;
-    margin-top: 4px;
-  }
-  html.pp .hero .cta {
-    margin-top: 6px;
-  }
-  html.pp .about .pg-l {
-    flex-basis: 34%;
-  }
-  html.pp .about .sign {
-    font-size: 24px !important;
-  }
-  html.pp .about .card {
-    width: 52vw;
-  }
-  html.pp .content .co-l {
-    padding-top: 50px;
-  }
-  html.pp .content .co-r .vid .ph {
-    aspect-ratio: 16/6.6;
-  }
-  html.pp .contact .ct-head {
-    width: 54vw;
-  }
-  html.pp .contact .env-wrap {
-    margin-top: 140px !important;
-  }
-  html.pp .contact .letter {
-    top: -132px !important;
-    height: 340px !important;
-  }
-  html.pp .contact footer {
-    padding-bottom: 2px;
-  }
+header.nav #musicBtn .cas-base {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 2px;
+  height: 12px;
+  background: #e3b5a6;
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
 }
-/* --- phone pages: keep every page's content above the bottom pager (arrows / dots / counter) --- */
-html.pp {
-  --ppbar: 44px;
+header.nav #musicBtn .cas-base::before,
+header.nav #musicBtn .cas-base::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 23%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #795544;
 }
-html.pp .hero .cam {
-  bottom: 6.5%;
+header.nav #musicBtn .cas-base::after {
+  left: auto;
+  right: 23%;
 }
-html.pp .moments .collage {
-  transform: translateY(-2.5%) scale(0.9);
-  transform-origin: 50% 22%;
+header.nav #musicBtn .cas-screw {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #8c6c5c 0 35%, #f4e6d8 35% 55%, #a88a77 55%);
+  box-shadow: 0 0 0 0.5px rgba(100, 65, 45, 0.4);
 }
-html.pp .moments .mo-hint {
-  display: none; /* photos can't be dragged on phone pages */
+header.nav #musicBtn .s1 {
+  top: 4px;
+  left: 4px;
 }
-html.pp .about .pg-r {
-  padding-bottom: var(--ppbar);
+header.nav #musicBtn .s2 {
+  top: 4px;
+  right: 4px;
 }
-html.pp .services .sv-track {
-  padding-bottom: var(--ppbar);
+header.nav #musicBtn .s3 {
+  bottom: 4px;
+  left: 4px;
 }
-html.pp .content .co-r {
-  padding-bottom: var(--ppbar);
+header.nav #musicBtn .s4 {
+  bottom: 4px;
+  right: 4px;
 }
-html.pp .contact .sheet {
-  padding-bottom: var(--ppbar) !important;
+header.nav #musicBtn .cas-washi {
+  position: absolute;
+  top: -7px;
+  left: 30%;
+  width: 49px;
+  height: 14px;
+  transform: rotate(-6deg);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.35) 0 4px, transparent 4px 8px),
+    rgba(169, 195, 170, 0.9);
+  clip-path: polygon(0 0, 100% 8%, 95% 35%, 100% 65%, 96% 100%, 3% 92%, 0 65%, 4% 35%);
+  pointer-events: none;
 }
-html.pp .contact footer {
-  padding-top: 3px;
-  padding-bottom: 3px;
-}
-/* contact: pull the letter + stickers up a little and slim the footer so the footer clears the pager */
-html.pp .contact .env-wrap {
-  margin-top: 146px !important;
-}
-html.pp .contact .letter {
-  top: -140px !important;
-  height: 344px !important;
-  gap: 1px;
-}
-html.pp .contact .letter textarea {
-  height: 50px;
-}
-html.pp .contact .letter button img {
-  height: 44px;
-}
-html.pp .contact .ct-side.l > * {
-  width: 36vw;
-}
-html.pp .contact .ct-side.r > * {
-  width: 31vw;
-}
-html.pp .contact footer .hand {
-  font-size: 19px;
-}
-html.pp .contact footer .type {
-  font-size: 9px;
-}
-@media (max-height: 790px) {
-  html.pp .contact .env-wrap {
-    margin-top: 128px !important;
-  }
-  html.pp .contact .letter {
-    top: -122px !important;
-    height: 312px !important;
-  }
-  html.pp .contact .letter textarea {
-    height: 42px;
-  }
-  html.pp .contact .ct-side.l > * {
-    width: 33vw;
-  }
-  html.pp .contact .ct-side.r > * {
-    width: 28vw;
+@media (hover: hover) {
+  header.nav #musicBtn.music:hover {
+    transform: rotate(-1deg) translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -3px 0 rgba(137, 85, 62, 0.16),
+      0 3px 4px rgba(40, 20, 5, 0.2),
+      0 11px 19px -4px rgba(40, 20, 5, 0.4);
   }
 }
-/* phone pages: the off-screen copy used to photograph a page (snapshot) must be laid out like the real full-screen page */
-html.pp body > div > section.spread {
-  height: var(--pph) !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden;
+header.nav #musicBtn.music:active {
+  transform: rotate(2deg) translateY(1px) scale(0.96);
+  box-shadow:
+    inset 0 2px 4px rgba(80, 45, 25, 0.2),
+    0 2px 4px rgba(40, 20, 5, 0.25);
 }
-html.pp body > div > section.spread > .sheet {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  overflow: hidden;
-  transform: none !important;
+header.nav #musicBtn.music:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 4px;
 }
-/* phone pages: a later About rule reset the bottom padding, so the sign slid under the pager on short phones */
-html.pp .about .pg-r {
-  padding-bottom: calc(var(--ppbar) + 6px);
+@keyframes casSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
-@media (max-height: 860px) {
-  html.pp .about .pg-l {
-    flex-basis: 33%;
+@keyframes casEq {
+  from {
+    transform: scaleY(0.3);
   }
-  html.pp .about .ab-photo {
-    top: 54px;
-    width: 32vw;
-    height: 46vw;
-    left: 34vw;
+  to {
+    transform: scaleY(1);
   }
-  html.pp .about .card {
-    width: 54vw;
+}
+@media (max-width: 860px) {
+  header.nav #musicBtn.music {
+    width: 126px;
+    height: 78px;
+    border-radius: 9px;
+    cursor: pointer;
   }
+  header.nav #musicBtn .cas-label {
+    inset: 7px 9px 13px;
+  }
+  header.nav #musicBtn small {
+    left: 5px;
+    font-size: 15px;
+    line-height: 17px;
+  }
+  header.nav #musicBtn .cas-state {
+    top: 3px;
+    right: 5px;
+    transform: scale(0.85);
+  }
+  header.nav #musicBtn .cas-window {
+    left: 9px;
+    right: 9px;
+    bottom: 7px;
+    height: 28px;
+    padding: 0 4px;
+  }
+  header.nav #musicBtn .reel {
+    width: 23px;
+    height: 23px;
+  }
+  header.nav #musicBtn .cas-base {
+    height: 9px;
+  }
+  header.nav #musicBtn .cas-washi {
+    width: 39px;
+    height: 11px;
+    top: -5px;
+  }
+}
+html.ps body header.nav {
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  gap: 16px;
+}
+html.ps body main #hero .sheet {
+  padding-top: 122px;
+}
+html.ps body main #moments .ps-chapter-sticker {
+  width: 90px;
+  right: -12px;
+  bottom: -24px;
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  header.nav #musicBtn.music {
+    transform-origin: top right;
+    scale: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.nav #musicBtn.music {
+    transition: none;
+  }
+  header.nav #musicBtn .reel,
+  header.nav #musicBtn .cas-eq i {
+    animation: none;
+  }
+}
+
+/* keep every chapter sticker inside the screen */
+html.ps body main #hero .ps-chapter-sticker,
+html.ps body main #moments .ps-chapter-sticker,
+html.ps body main #about .ps-chapter-sticker,
+html.ps body main #services .ps-chapter-sticker,
+html.ps body main #content .ps-chapter-sticker,
+html.ps body main #contact .ps-chapter-sticker {
+  left: 76%;
+  right: auto;
+  width: 24%;
+}
+html.ps body main #about .ps-chapter-sticker,
+html.ps body main #services .ps-chapter-sticker,
+html.ps body main #contact .ps-chapter-sticker {
+  left: 83%;
+  width: 17%;
 }
