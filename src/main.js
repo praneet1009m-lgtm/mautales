@@ -26,6 +26,8 @@ window.__ST = ScrollTrigger;
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mobile = matchMedia('(max-width:860px)').matches,
+  // phone pages: upright phones get fixed full-screen pages turned by swiping (class set by the head script)
+  PP = document.documentElement.classList.contains('pp'),
   fine = matchMedia('(pointer:fine)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
 // Lenis gives the buttery smooth scrolling; it is paused until the loading cover finishes
@@ -198,7 +200,8 @@ items.forEach(it => {
   it.before(w);
   w.appendChild(it);
 });
-$$('.drag').forEach(physics);
+// phone pages: polaroids stay put (a swipe must never drag a photo around)
+if (!PP) $$('.drag').forEach(physics);
 
 // Idle flutter: items gently sway and shift with the mouse. Only items near the screen are updated (IntersectionObserver)
 const flut = $$('.drag,.stkr').map(e => ({
@@ -227,6 +230,7 @@ gsap.ticker.add(t => {
   smy += (my - smy) * 0.06;
   for (const f of flut) {
     if (!vis.has(f.e)) continue;
+    if (PP) return; // phone pages: photos stay perfectly still unless a page is being turned
     f.e.style.rotate = `${Math.sin(t * f.sp + f.ph) * 0.9}deg`;
     if (!mobile)
       f.e.style.translate = `${(+f.e.dataset.sx || 0) - smx * f.d * 9}px ${-smy * f.d * 7}px`;
@@ -706,6 +710,9 @@ function build() {
   const snapshot = async (sel, mode) => {
     const sec = $(sel),
       sh = $('.sheet', sec);
+    // phone pages: sections that aren't the current page are visibility:hidden; show this one while it is photographed
+    const wasOn = sec.classList.contains('pp-on');
+    if (PP && !wasOn) sec.classList.add('pp-on');
     const L = anims(sec),
       saved = L.map(o => o.a.progress());
     L.forEach(o => {
@@ -715,6 +722,7 @@ function build() {
     c.removeAttribute('style');
     const s = sh.cloneNode(true);
     L.forEach((o, i) => o.a.progress(saved[i]));
+    if (PP && !wasOn) sec.classList.remove('pp-on');
     s.style.transform = 'none';
     s.style.translate = 'none';
     s.style.visibility = 'visible';
@@ -1035,6 +1043,7 @@ function build() {
       setTimeout(nx, 600);
     });
   // --- one page turn per pair of neighbouring sections (hero>moments, moments>about, ...) ---
+  const TURNS = [];
   for (let k = 0; k < order.length - 1; k++) {
     const A = $(order[k] + ' .sheet'),
       B = $(order[k + 1] + ' .sheet'),
@@ -1303,6 +1312,7 @@ function build() {
       onLeaveBack: kill,
     });
     window.__kills.push(kill);
+    TURNS.push({make, kill, draw, A, B});
     warm.push(() => {
       if (T) return;
       const st = ScrollTrigger.getById('turn' + k);
@@ -1323,6 +1333,246 @@ function build() {
       onToggle: e => $$('.tabs a')[i].classList.toggle('act', e.isActive),
     })
   );
+  /* ===================== 6. PHONE PAGES (swipe to turn) =====================
+   * On upright phones every section is one fixed full-screen page. Nothing scrolls: a horizontal swipe
+   * (or the arrow buttons / keyboard / links) turns the page with the same 3D curl as the scroll version,
+   * driven by time instead of scroll. Photos never move while the finger is down. */
+  if (PP) {
+    const pages = order.map(s => $(s));
+    const N = pages.length;
+    const idxOf = id => order.indexOf('#' + id);
+    let cur = 0,
+      busy = false;
+    lenis.stop();
+    lenis.destroy();
+    $('.env-wrap').style.setProperty('margin-bottom', '0px', 'important');
+    // UI: arrows, dots, swipe hint
+    const ui = document.createElement('div');
+    ui.className = 'pp-ui';
+    ui.innerHTML =
+      '<button class="pp-arrow pp-prev" aria-label="Previous page">‹</button>' +
+      '<div class="pp-dots" aria-hidden="true">' +
+      pages.map(() => '<i></i>').join('') +
+      '</div><span class="pp-count"></span>' +
+      '<button class="pp-arrow pp-next" aria-label="Next page">›</button>' +
+      '<div class="pp-swipe" aria-hidden="true"><b>←</b><span>swipe</span></div>';
+    document.body.appendChild(ui);
+    const dots = $$('.pp-dots i', ui),
+      count = $('.pp-count', ui),
+      hint = $('.pp-swipe', ui);
+    let hintGone = false;
+    const hideHint = () => {
+      if (hintGone) return;
+      hintGone = true;
+      hint.classList.add('gone');
+    };
+    setTimeout(hideHint, 6500);
+    const paint = () => {
+      pages.forEach((s, i) => s.classList.toggle('pp-on', i === cur));
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+      count.textContent = `${cur + 1} / ${N}`;
+      $('.pp-prev', ui).disabled = cur === 0;
+      $('.pp-next', ui).disabled = cur === N - 1;
+      document.documentElement.dataset.page = pages[cur].id;
+      $$('.tabs a').forEach(a =>
+        a.classList.toggle('act', a.getAttribute('href') === '#' + pages[cur].id)
+      );
+    };
+    // reveals: play a page's pop-in animations the first time it is shown
+    const played = new Set(['#hero']);
+    const reveal = i => {
+      const sec = pages[i];
+      if (played.has('#' + sec.id)) return;
+      played.add('#' + sec.id);
+      anims(sec).forEach(o => {
+        if (!o.scrub && o.a.progress() < 1) o.a.restart();
+      });
+    };
+    // show a page without animation
+    const show = i => {
+      cur = i;
+      paint();
+      reveal(i);
+    };
+    const setHash = () => {
+      const h = cur ? '#' + pages[cur].id : location.pathname + location.search;
+      history.replaceState(null, '', h);
+    };
+    // turn from cur to target (neighbour, or jump: use the curl of the pair next to the target)
+    const go = (target, animate = true) => {
+      target = Math.max(0, Math.min(N - 1, target));
+      if (busy || target === cur) return;
+      hideHint();
+      const fwd = target > cur;
+      if (!animate) {
+        show(target);
+        setHash();
+        return;
+      }
+      // jumps over more than one page (side tab / link): a soft crossfade instead of turning an unrelated page
+      if (Math.abs(target - cur) > 1) {
+        const from = pages[cur],
+          to = pages[target];
+        busy = true;
+        to.classList.add('pp-on');
+        gsap.fromTo(
+          to,
+          {opacity: 0},
+          {
+            opacity: 1,
+            duration: 0.4,
+            onComplete: () => {
+              from.classList.remove('pp-on');
+              show(target);
+              setHash();
+              busy = false;
+            },
+          }
+        );
+        return;
+      }
+      const k = fwd ? target - 1 : target; // turn index: page k -> k+1
+      const T0 = TURNS[k];
+      busy = true;
+      document.documentElement.classList.add('pp-turning');
+      const done = () => {
+        T0.kill();
+        show(target);
+        setHash();
+        busy = false;
+        document.documentElement.classList.remove('pp-turning');
+      };
+      // make sure both pages of the pair are the ones in the textures
+      T0.make(null);
+      if (!T0.draw) return done();
+      // textures missing (still loading): simple crossfade instead of the curl
+      const probe = (() => {
+        try {
+          T0.make(null);
+        } catch (e) {}
+        return true;
+      })();
+      void probe;
+      const glOn = document.body.classList.contains('turning');
+      if (!glOn) {
+        const from = pages[cur],
+          to = pages[target];
+        to.classList.add('pp-on');
+        gsap.fromTo(
+          to,
+          {opacity: 0},
+          {
+            opacity: 1,
+            duration: 0.45,
+            onComplete: () => {
+              from.classList.remove('pp-on');
+              done();
+            },
+          }
+        );
+        return;
+      }
+      // hide pages that are not part of this turn (jumps)
+      pages.forEach((s, i) => {
+        if (i !== k && i !== k + 1) s.classList.remove('pp-on');
+      });
+      pages[k].classList.add('pp-on');
+      pages[k + 1].classList.add('pp-on');
+      const st = {p: fwd ? 0 : 1};
+      T0.draw(fwd ? 0.0001 : 0.9999);
+      gsap.to(st, {
+        p: fwd ? 1 : 0,
+        duration: 0.62,
+        ease: 'power1.inOut',
+        onUpdate: () => T0.draw(Math.min(0.9999, Math.max(0.0001, st.p))),
+        onComplete: done,
+      });
+    };
+    window.__pp = {
+      go,
+      get cur() {
+        return cur;
+      },
+      get busy() {
+        return busy;
+      },
+    };
+    // deep link
+    const fromHash = () => {
+      const i = idxOf(location.hash.slice(1));
+      return i < 0 ? 0 : i;
+    };
+    show(fromHash());
+    addEventListener('hashchange', () => go(fromHash()));
+    // links to #sections
+    $$('a[href^="#"]').forEach(a =>
+      a.addEventListener(
+        'click',
+        e => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const i = idxOf(a.getAttribute('href').slice(1));
+          if (i >= 0) go(i);
+        },
+        true
+      )
+    );
+    $('.pp-prev', ui).onclick = () => go(cur - 1);
+    $('.pp-next', ui).onclick = () => go(cur + 1);
+    addEventListener('keydown', e => {
+      if (e.target.closest('input,textarea')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+    });
+    // swipe detection (pointer events, movement threshold so taps still reach links/buttons)
+    let sx = 0,
+      sy = 0,
+      st0 = 0,
+      tracking = false,
+      pid = null;
+    addEventListener(
+      'pointerdown',
+      e => {
+        if (e.pointerType === 'mouse' && e.button) return;
+        if (e.target.closest('#ytbox, .pp-ui, input, textarea')) return;
+        // one swipe = one page: a touch that starts while a page is still turning is ignored
+        if (busy) {
+          tracking = false;
+          return;
+        }
+        tracking = true;
+        pid = e.pointerId;
+        sx = e.clientX;
+        sy = e.clientY;
+        st0 = performance.now();
+      },
+      {passive: true}
+    );
+    addEventListener(
+      'pointerup',
+      e => {
+        if (!tracking || e.pointerId !== pid) return;
+        tracking = false;
+        const dx = e.clientX - sx,
+          dy = e.clientY - sy,
+          dt = performance.now() - st0;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 1200)
+          go(cur + (dx < 0 ? 1 : -1));
+        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+          // tap on the page edge turns too (not on a link/button)
+          if (e.target.closest('a,button,input,textarea,label')) return;
+          if (sx > innerWidth - 26) go(cur + 1);
+          else if (sx < 26) go(cur - 1);
+        }
+      },
+      {passive: true}
+    );
+    addEventListener('pointercancel', () => (tracking = false));
+    // never let the document scroll (focus, anchor jumps, keyboard)
+    addEventListener('scroll', () => scrollTo(0, 0), {passive: true});
+    scrollTo(0, 0);
+  }
+
   ScrollTrigger.refresh();
   return {heroTL, heroDrop};
 }

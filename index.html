@@ -20,6 +20,8 @@
         if (matchMedia('(pointer:coarse)').matches && L && H < 600) {
           m.content = 'width=' + Math.round((720 * W) / H) + ',user-scalable=no';
         }
+        // Phones held upright: the scrapbook becomes swipe-to-turn pages (see "PHONE PAGES" in main.js)
+        if (innerWidth <= 860 && !L) document.documentElement.classList.add('pp', 'pp-boot');
         var o = L;
         addEventListener('resize', function () {
           var l = innerWidth > innerHeight;
