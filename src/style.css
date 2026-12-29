@@ -6783,3 +6783,160 @@ html.pb .contact .ct-head {
   margin-left: 3vw;
   margin-top: 62px;
 }
+
+/* ===== phone book: SERVICES cards readable — page 1 = header + photo + first 4 cards (2 x 2), next page = remaining 6 (2 x 3) ===== */
+html.pb .pb-svc1 .sv-intro {
+  position: relative;
+  padding: calc(var(--pbh) * 0.125) 6vw 0;
+  min-height: calc(var(--pbh) * 0.125 + 150px);
+}
+html.pb .pb-svc1 .sv-intro .type {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin: 0 0 2px;
+  text-align: left;
+}
+html.pb .pb-svc1 .sv-intro h2 {
+  margin: 0;
+  text-align: left;
+}
+html.pb .pb-svc1 .sv-intro h2 svg {
+  width: 52vw;
+  display: block;
+}
+html.pb .pb-svc1 .sv-intro .sub {
+  font-size: 18px;
+  line-height: 1.2;
+  max-width: 60vw;
+  margin-top: 4px;
+  text-align: left;
+}
+html.pb .pb-svc1 .sv-mau {
+  position: absolute;
+  right: 1vw;
+  top: calc(var(--pbh) * 0.1);
+  width: 31vw;
+  margin: 0;
+}
+html.pb .pb-svc1 .line,
+html.pb .pb-svc3 .line {
+  flex: 1 1 0 !important;
+  min-height: 0;
+  position: relative;
+}
+html.pb .pb-svc1 .tags,
+html.pb .pb-svc3 .tags {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 100%;
+  gap: 6px 10px;
+  padding: 10px 5vw 4px;
+}
+html.pb .pb-svc1 .tags {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+html.pb .pb-svc3 .tags {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+html.pb .pb-svc1 .hang,
+html.pb .pb-svc3 .hang {
+  position: relative;
+  width: auto;
+  min-height: 0;
+  margin: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+html.pb .pb-svc1 .hang img,
+html.pb .pb-svc3 .hang img {
+  width: auto;
+  height: calc(100% - 8px);
+  max-width: 100%;
+  max-height: none;
+  margin: 0 !important;
+  object-fit: contain;
+}
+html.pb .pb-svc1 .hang:nth-child(odd),
+html.pb .pb-svc3 .hang:nth-child(odd) {
+  rotate: -2deg;
+}
+html.pb .pb-svc1 .hang:nth-child(even),
+html.pb .pb-svc3 .hang:nth-child(even) {
+  rotate: 2.2deg;
+}
+html.pb .pb-svc1 .hang:nth-child(4),
+html.pb .pb-svc3 .hang:nth-child(4) {
+  rotate: -1.4deg;
+}
+html.pb .pb-svc3 .hang:nth-child(5) {
+  rotate: 1.6deg;
+}
+html.pb .pb-svc1 .hang .pin,
+html.pb .pb-svc3 .hang .pin {
+  width: 13px;
+  height: 36px;
+  margin-left: -6.5px;
+  top: -2px;
+  border-radius: 2px;
+}
+html.pb .pb-svc1 .hang .pin::after,
+html.pb .pb-svc3 .hang .pin::after {
+  left: 5px;
+  top: 14px;
+  width: 3px;
+  height: 9px;
+}
+html.pb .pb-svc1 .string,
+html.pb .pb-svc3 .string,
+html.pb .pb-svc3 .sv-intro,
+html.pb .pb-svc3 .sv-end,
+html.pb .pb-svc3 .nh-sv,
+html.pb .pb-svc3 .sr-sv {
+  display: none;
+}
+html.pb .pb-more-head {
+  flex: 0 0 auto;
+  padding: calc(var(--pbh) * 0.12) 6vw 0;
+  text-align: center;
+}
+html.pb .pb-more-head .type {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin: 0 0 2px;
+}
+html.pb .pb-more-title {
+  margin: 0;
+}
+html.pb .pb-more-title svg {
+  width: 58vw;
+  display: block;
+  margin: 0 auto;
+}
+html.pb .pb-more-sub {
+  margin: 2px 0 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+/* the Vercel preview-comments button (preview deployments only) sits on the right edge over the page: tuck it into the bottom corner */
+/* card images carry ~17% transparent padding above and below the paper: zoom past it so the paper fills its cell */
+html.pb .pb-svc1 .hang,
+html.pb .pb-svc3 .hang {
+  overflow: hidden;
+  padding-top: 0;
+}
+html.pb .pb-svc1 .hang img,
+html.pb .pb-svc3 .hang img {
+  height: 100%;
+  max-width: none;
+  transform: scale(1.5);
+  transform-origin: 50% 48%;
+}
+html.pb .pb-svc1 .hang .pin,
+html.pb .pb-svc3 .hang .pin {
+  top: 0;
+  z-index: 3;
+}

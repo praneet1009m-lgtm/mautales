@@ -244,21 +244,30 @@ function preparePhoneBook() {
   // services page 2: "why work with me" (honest fresh-creator framing: no collabs yet, so no brands / stats / rates)
   {
     const s1 = $('#services'),
+      s3 = s1.cloneNode(true),
       s2 = s1.cloneNode(true);
+    s3.id = 'services3';
+    stripIds(s3);
     s2.id = 'services2';
     stripIds(s2);
-    s1.after(s2);
+    s1.after(s3);
+    s3.after(s2);
     s1.classList.add('pb-svc1');
+    s3.classList.add('pb-svc3');
     s2.classList.add('pb-svc2');
-    const h1 = document.createElement('h3');
-    h1.className = 'pb-subhead';
-    h1.innerHTML = '<small>1 / 2</small>what I do';
-    $('.sv-intro', s1).prepend(h1);
+    // page 1 keeps the first 4 collab cards, the new page after it holds the remaining 6 (big and readable)
+    $$('.hang', s1).forEach((h, i) => i >= 4 && h.remove());
+    $$('.hang', s3).forEach((h, i) => i < 4 && h.remove());
+    const hm = document.createElement('div');
+    hm.className = 'pb-more-head';
+    hm.innerHTML =
+      '<p class="type">chapter 03 · work with me</p><h3 class="pb-more-title"><svg class="hw light" data-size="150" data-text="more services"></svg></h3><p class="hand pb-more-sub">and a few more ways we can create together ♡</p>';
+    $('.sv-track', s3).prepend(hm);
     const end = $('.sv-end', s2);
     end.classList.add('pb-why');
     const h2 = document.createElement('h3');
     h2.className = 'pb-subhead';
-    h2.innerHTML = '<small>2 / 2</small>why work with me';
+    h2.innerHTML = '<small>chapter 03 · work with me</small>why work with me';
     const why = document.createElement('p');
     why.className = 'pb-why-text';
     why.textContent =
@@ -302,6 +311,7 @@ function preparePhoneBook() {
     '#about',
     '#ch-services',
     '#services',
+    '#services3',
     '#services2',
     '#ch-content',
     '#content',
@@ -626,7 +636,7 @@ function buildPhoneScroll() {
     end.classList.add('ps-service-page', 'ps-why');
     const h2 = document.createElement('h3');
     h2.className = 'ps-subhead';
-    h2.innerHTML = '<small>2 / 2</small>why work with me';
+    h2.innerHTML = '<small>chapter 03 · work with me</small>why work with me';
     const why = document.createElement('p');
     why.className = 'ps-why-text';
     const old = $('.hand', end);
@@ -1063,6 +1073,7 @@ function build() {
     L.forEach(o => {
       if (mode === 'exit' || !o.scrub) o.a.progress(1);
     });
+    if (PB && sec.id === 'contact' && window.__pbContactClosed) window.__pbContactClosed();
     const c = sec.cloneNode(false);
     c.removeAttribute('style');
     const s = sh.cloneNode(true);
@@ -1696,6 +1707,41 @@ function build() {
     lenis.destroy && lenis.destroy();
     const ew = $('.env-wrap');
     ew.style.setProperty('margin-bottom', '0px', 'important');
+    // contact envelope: closed at rest (seal on, flap down, letter tucked inside) so the page-turn texture shows it closed;
+    // it opens with an animation each time the page lands
+    const cEnv = $('#contact .env'),
+      cLetter = $('#contact .letter'),
+      cFlap = $('#contact .env-flap'),
+      cSeal = $('#contact .seal');
+    // phone CSS pins the letter with `transform: none !important`, so move it with the separate `translate` property
+    const ly = {v: 0};
+    const setLY = v => {
+      ly.v = v;
+      cLetter.style.setProperty('translate', `0px ${v.toFixed(2)}px`, 'important');
+    };
+    const letterY = () => ly.v;
+    const letterHide = () => Math.max(0, cEnv.offsetHeight * 0.06 - cLetter.offsetTop);
+    // the letter is taller than the envelope, so while it is tucked inside its lower part would stick out below the
+    // envelope: cut it off at the envelope's bottom edge (the stylesheet forces clip-path:none, hence !important)
+    const clipLetter = () => {
+      const y = letterY();
+      const cut = Math.max(0, cLetter.offsetTop + y + cLetter.offsetHeight - cEnv.offsetHeight * 0.97);
+      cLetter.style.setProperty('clip-path', cut > 0.5 ? `inset(-400px -40px ${cut.toFixed(1)}px -40px)` : 'none', 'important');
+    };
+    const contactClosed = () => {
+      gsap.set(cLetter, {opacity: 1, zIndex: 3});
+      setLY(letterHide());
+      clipLetter();
+      gsap.set(cFlap, {rotationX: 0, zIndex: 5});
+      gsap.set(cSeal, {x: 0, y: 0, rotation: 0, scale: 1, opacity: 1});
+    };
+    const contactOpen = () => {
+      gsap.set(cLetter, {opacity: 1, zIndex: 7});
+      setLY(0);
+      clipLetter();
+      gsap.set(cFlap, {rotationX: 180, zIndex: 1});
+      gsap.set(cSeal, {x: 0, y: 0, rotation: 0, scale: 1, opacity: 0});
+    };
     // settle every page in its finished state (no scroll-driven scenes on phone pages)
     ScrollTrigger.getAll().forEach(t => {
       if (t.animation && t.vars.scrub) t.animation.progress(1);
@@ -1711,6 +1757,8 @@ function build() {
         t.style.fillOpacity = '1';
       })
     );
+    contactClosed();
+    window.__pbContactClosed = contactClosed;
     // page counter
     const ui = document.createElement('div');
     ui.className = 'pb-ui';
@@ -1728,7 +1776,7 @@ function build() {
     const sectionOf = i => {
       const id = pages[i].id;
       if (id.startsWith('ch-')) return id.slice(3);
-      return id.replace(/2$/, '');
+      return id.replace(/\d$/, '');
     };
     const paint = () => {
       pages.forEach((s, i) => s.classList.toggle('pb-on', i === cur));
@@ -1828,6 +1876,15 @@ function build() {
           0.2
         );
         pop('.sv-mau, .stkr, .doo', 0.4);
+      } else if (id === 'services3') {
+        rise('.pb-more-head > *', 0);
+        write(0.05);
+        tl.fromTo(
+          $$('.hang', sec),
+          {y: -50, opacity: 0, rotation: i => (i % 2 ? 8 : -8)},
+          {y: 0, opacity: 1, rotation: 0, duration: 0.8, stagger: 0.06, ease: 'elastic.out(1,.55)'},
+          0.2
+        );
       } else if (id === 'services2') {
         const els = $$('.pb-why > *', sec);
         tl.fromTo(els, {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out'}, 0);
@@ -1842,16 +1899,33 @@ function build() {
         drop('.co-r .vid');
         stick('.co-r .tape', 0.45);
       } else if (id === 'contact') {
+        // envelope opening: closed -> seal pops and falls away -> flap folds open in 3D -> letter slides up and settles (~2.2s)
+        contactClosed();
         rise('.ct-head', 0);
-        drop('.letter', {});
-        rise('.env-wrap', 0.15);
-        pop('.ct-side .stk, footer .stk', 0.4);
-        rise('footer', 0.5);
+        const hide = letterHide();
+        tl.fromTo(cSeal, {scale: 1}, {scale: 1.3, duration: 0.18, ease: 'power2.out'}, 0.2);
+        tl.to(cSeal, {scale: 1.05, duration: 0.12, ease: 'power1.in'}, 0.38);
+        tl.to(cSeal, {y: 60, x: 30, rotation: 150, opacity: 0, duration: 0.4, ease: 'power2.in'}, 0.5);
+        tl.to(cFlap, {rotationX: 180, duration: 0.6, ease: 'power2.inOut'}, 0.7);
+        tl.set(cFlap, {zIndex: 1}, 1.02);
+        // letter stays behind the envelope's front pocket (z 3) while it slides out, then comes to the front once it is out
+        tl.set(cLetter, {zIndex: 3, opacity: 1}, 1.1);
+        setLY(hide);
+        tl.fromTo(ly, {v: hide}, {v: 0, duration: 1.0, ease: 'power2.inOut', onUpdate: () => {
+          setLY(ly.v);
+          clipLetter();
+        }}, 1.1);
+        tl.set(cLetter, {zIndex: 7}, 2.1);
+        pop('.ct-side .stk, footer .stk', 1.7);
+        rise('footer', 1.8);
       }
       return tl;
     };
     const playEntrance = i => {
-      if (reduce) return;
+      if (reduce) {
+        if (pages[i].id === 'contact') contactOpen();
+        return;
+      }
       if (entrance) entrance.progress(1).kill();
       entrance = entranceFor(pages[i]);
     };
@@ -1873,6 +1947,10 @@ function build() {
     };
     const showPair = k => {
       pages.forEach((s, i) => s.classList.toggle('pb-on', i === k || i === k + 1));
+    };
+    // leaving the contact page: put its envelope back to closed, matching its page-turn texture
+    const closeIfLeaving = target => {
+      if (pages[cur].id === 'contact' && target !== cur) contactClosed();
     };
     // start a turn between page k and k+1; returns false if the curl can't be drawn
     const begin = (k, dir) => {
@@ -1899,6 +1977,7 @@ function build() {
       const target = finish ? cur + d.dir : cur;
       const done = () => {
         if (d.ok) TURNS[d.k].kill();
+        closeIfLeaving(target);
         show(target);
         setHash();
         busy = false;
@@ -1929,6 +2008,7 @@ function build() {
     const go = (target, animate = true) => {
       target = Math.max(0, Math.min(N - 1, target));
       if (busy || drag || target === cur) return;
+      closeIfLeaving(target);
       hideHint();
       if (!animate) {
         finishEntrance();
