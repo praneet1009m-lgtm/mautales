@@ -28,6 +28,25 @@ const $ = (s, r = document) => r.querySelector(s),
 const mobile = matchMedia('(max-width:860px)').matches,
   fine = matchMedia('(pointer:fine)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
+// photos/videos of the later pages are written as data-src so they don't compete with the first screen while it loads.
+// They are filled in once the site is ready (straight away in ?snap, so the build-time page textures contain every image).
+const LATE = 'img[data-src],video[data-src]';
+const fillLate = () => {
+  $$(LATE).forEach(el => {
+    el.setAttribute('src', el.dataset.src);
+    delete el.dataset.src;
+  });
+};
+if (new URLSearchParams(location.search).has('snap')) fillLate();
+else {
+  const later = () => {
+    const t0 = Date.now();
+    const c = () => (window.__ready || Date.now() - t0 > 20000 ? setTimeout(fillLate, 300) : setTimeout(c, 100));
+    c();
+  };
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later);
+}
 // Lenis gives the buttery smooth scrolling; it is paused until the loading cover finishes
 const lenis = new Lenis({lerp: 0.085, wheelMultiplier: 0.9});
 window.__lenis = lenis;
@@ -950,7 +969,17 @@ function build() {
         a = vw / vh;
       const cand = man.filter(m => m.mobile === mobile);
       let set = cand.find(m => m.w === vw && m.h === vh);
-      if (!set) return false; // exact size only; otherwise capture at runtime so the texture matches the live page
+      // a window size without an exact prepared set (odd phone sizes, resized desktop windows) used to capture every
+      // page live, which freezes the page for seconds. Use the closest prepared set of the same kind instead; its
+      // textures are scaled to the screen in loadPre (same proportions = same layout scaled uniformly).
+      if (!set && cand.length) {
+        const score = mobile
+          ? m => (m.w === vw ? 0 : 1 + Math.abs(m.w - vw) / vw) + Math.abs(m.h / m.w - vh / vw) * 0.5
+          : m => Math.abs(Math.log(m.h / m.w / (vh / vw))) * 3 + (Math.abs(m.w - vw) / vw) * 0.2;
+        set = cand.slice().sort((x, y) => score(x) - score(y))[0];
+        window.__turnSet = set.id;
+      }
+      if (!set) return false;
       const ks = Object.keys(set.snaps);
       const first = ks.includes('#heroexit') ? ['#heroexit', '#momentsexit'] : [];
       const ord = [...first, ...ks.filter(k => !first.includes(k))];
