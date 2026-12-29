@@ -354,6 +354,43 @@ if (PB) preparePhoneBook();
 // desktop (and landscape tablets): Services becomes three page-turn spreads, like the phone book:
 // 'my services' with the first 4 cards, 'more services' with the remaining 6, then 'why work with me'.
 const DK = !PB && !PS && !mobile;
+// desktop book: a chapter title spread before each chapter (title card on the left page, a short intro note on the right)
+function prepareDesktopChapters() {
+  const chapters = {
+    moments: ['01', 'moments', 'a peek into my favorite days ✿', '/img/about/flower1.webp', 'little pieces of the Mau Tales ♡'],
+    about: ['02', 'about me', 'the girl behind all these little stories ♡', '/img/about/flower2.webp', 'coffee first, always ☕'],
+    services: ['03', 'work with me', 'got an idea? let’s make something lovely ✿', '/img/services/coffee.webp', 'open for collabs ✿'],
+    content: ['04', 'my content', 'press play on my everyday adventures ♡', '/img/services/cam.webp', 'new vlogs, pinky promise ✿'],
+    contact: ['05', 'contact', 'psst… i’d love to hear from you ✉', '/img/services/flowers.webp', 'let’s create something beautiful together ♡'],
+  };
+  for (const key of Object.keys(chapters)) {
+    const [num, name, line, sticker, note] = chapters[key];
+    const sec = document.createElement('section');
+    sec.id = 'dk-ch-' + key;
+    sec.className = 'spread dk-title dk-ch-' + key;
+    sec.setAttribute('aria-label', 'chapter ' + num + ' · ' + name);
+    sec.innerHTML =
+      '<div class="sheet"><div class="dk-title-l"><div class="pb-card">' +
+      '<i class="pb-card-paper torn" aria-hidden="true"></i>' +
+      '<i class="tape pb-tape t1" aria-hidden="true"></i><i class="tape pb-tape t2" aria-hidden="true"></i>' +
+      '<p class="type pb-num">chapter ' + num + '</p>' +
+      '<h2 class="pb-name"><svg class="hw" data-size="150" data-text="' + name + '"></svg></h2>' +
+      '<i class="pb-rule" aria-hidden="true"></i>' +
+      '<p class="hand pb-line">' + line + '</p>' +
+      '<img class="pb-sticker" src="' + sticker + '" alt="" />' +
+      '<svg class="doo pb-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6l6 17 18 1-14 11 5 18-15-10-15 10 5-18L6 24l18-1z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>' +
+      '<p class="hand pb-next">turn the page →</p>' +
+      '</div></div>' +
+      '<div class="dk-title-r"><div class="dk-note"><i class="tape dk-note-tape" aria-hidden="true"></i>' +
+      '<p class="type">chapter ' + num + ' · ' + name + '</p>' +
+      '<p class="hand dk-note-text">' + note + '</p>' +
+      '<img class="dk-note-sticker" src="' + sticker + '" alt="" />' +
+      '</div></div></div>';
+    $('#' + key).before(sec);
+  }
+  $$('.dk-title .torn').forEach(e => torn(e, 1.6));
+}
+if (DK) prepareDesktopChapters();
 function prepareDesktopServices() {
   const stripIds = root => {
     $$('[id]', root).forEach(e => e.removeAttribute('id'));
@@ -366,7 +403,8 @@ function prepareDesktopServices() {
   s2.id = 'services2';
   stripIds(s2);
   s1.after(s3);
-  s3.after(s2);
+  // desktop: 'more services' (left page) and 'why work with me' (right page) share one spread
+  s3.classList.add('dk-svc-merged');
   s1.classList.add('dk-svc1');
   s3.classList.add('dk-svc3');
   s2.classList.add('dk-svc2');
@@ -398,6 +436,10 @@ function prepareDesktopServices() {
   end.prepend(h2);
   cta.before(why, fresh);
   end.appendChild($('.nh-sv', s2));
+  const whyWrap = document.createElement('div');
+  whyWrap.className = 'dk-why-page';
+  whyWrap.appendChild(end);
+  $('.sheet', s3).appendChild(whyWrap);
 }
 if (DK) prepareDesktopServices();
 
@@ -1103,7 +1145,10 @@ function build() {
    * Only the right-hand page lifts on desktop. */
   const secs = ['#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
   const order = ['#hero', '#moments', '#about', '#services', '#content', '#contact']; // '#coder' hidden for now
-  if (DK) order.splice(4, 0, '#services3', '#services2');
+  if (DK) order.splice(4, 0, '#services3');
+  if (DK)
+    for (const k of ['moments', 'about', 'services', 'content', 'contact'])
+      order.splice(order.indexOf('#' + k), 0, '#dk-ch-' + k);
   if (PB) order.splice(0, order.length, ...PB_PAGES);
   const anims = sec => {
     const out = [];

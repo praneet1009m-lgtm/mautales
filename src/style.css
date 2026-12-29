@@ -7236,3 +7236,228 @@ html.pb .contact footer {
     zoom: 0.8;
   }
 }
+
+/* ===== desktop: 'more services' on the left page, 'why work with me' on the right page of the same spread ===== */
+html:not(.pb) .dk-svc-merged .dk-more-head {
+  left: 0;
+  right: 50%;
+  top: 7vh;
+}
+html:not(.pb) .dk-svc-merged .dk-more-title svg {
+  width: min(26vw, 440px);
+}
+html:not(.pb) .dk-svc-merged .dk-more-sub {
+  font-size: clamp(18px, 1.7vw, 28px);
+}
+html:not(.pb) .dk-svc-merged .tags {
+  right: 50%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 26vh 3.5vw 5vh 3vw;
+  gap: 1.5vh 1.2vw;
+}
+html:not(.pb) .dk-why-page {
+  position: absolute;
+  left: 50%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+html:not(.pb) .dk-why-page .sv-end.dk-why {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(40vw, 620px);
+  height: auto;
+  max-height: 86vh;
+  padding: 5vh 2.6vw 4.5vh;
+  gap: 2vh;
+  background: var(--noise), #fbf2df;
+  background-size: 220px, cover;
+  box-shadow: 0 14px 30px rgba(40, 20, 5, 0.25);
+  transform: rotate(-0.6deg);
+  text-align: center;
+}
+html:not(.pb) .dk-why-page .dk-why > .stkr {
+  width: min(20vw, 300px);
+}
+html:not(.pb) .dk-why-page .dk-subhead {
+  font-size: clamp(36px, 4.2vw, 72px);
+}
+html:not(.pb) .dk-why-page .dk-why-text {
+  font-size: clamp(14px, 1.15vw, 20px);
+}
+html:not(.pb) .dk-why-page .dk-why-heart {
+  font-size: clamp(22px, 2.1vw, 36px);
+}
+
+/* ===== desktop: chapter title spreads (title card on the left page, a short note on the right) ===== */
+html:not(.pb) .dk-title .sheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+html:not(.pb) .dk-title-l,
+html:not(.pb) .dk-title-r {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+html:not(.pb) .dk-title .pb-card {
+  position: relative;
+  width: min(36vw, 560px);
+  min-height: 62%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8vh 3vw 9vh;
+  transform: rotate(-0.8deg);
+  filter: drop-shadow(0 12px 16px rgba(40, 20, 5, 0.22));
+}
+html:not(.pb) .dk-title .pb-card-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--noise), #fff8e9;
+  background-size: 220px, cover;
+}
+html:not(.pb) .dk-title .pb-card-paper::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed rgba(107, 74, 54, 0.35);
+}
+html:not(.pb) .dk-title .pb-tape {
+  position: absolute;
+  width: min(7vw, 120px);
+  height: min(2vw, 34px);
+  top: -12px;
+  z-index: 2;
+}
+html:not(.pb) .dk-title .pb-tape.t1 {
+  left: 8%;
+  transform: rotate(-38deg);
+  background: rgba(232, 170, 160, 0.82);
+}
+html:not(.pb) .dk-title .pb-tape.t2 {
+  right: 8%;
+  transform: rotate(38deg);
+  background: rgba(169, 195, 214, 0.82);
+}
+html:not(.pb) .dk-ch-about .pb-tape.t1,
+html:not(.pb) .dk-ch-content .pb-tape.t2 {
+  background: rgba(214, 196, 140, 0.82);
+}
+html:not(.pb) .dk-ch-services .pb-tape.t2,
+html:not(.pb) .dk-ch-contact .pb-tape.t1 {
+  background: rgba(184, 200, 160, 0.82);
+}
+html:not(.pb) .dk-title .pb-num {
+  position: relative;
+  margin: 0 0 1.4vh;
+  font-size: clamp(12px, 1vw, 18px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7a5238;
+}
+html:not(.pb) .dk-title .pb-name {
+  position: relative;
+  margin: 0;
+  width: 100%;
+}
+html:not(.pb) .dk-title .pb-name svg.hw {
+  display: block;
+  width: 76%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+html:not(.pb) .dk-title svg.hw tspan {
+  stroke-dashoffset: 0 !important;
+  fill-opacity: 1 !important;
+}
+html:not(.pb) .dk-title .pb-rule {
+  position: relative;
+  display: block;
+  width: 46%;
+  margin: 2vh 0 1.8vh;
+  border-top: 2px dashed rgba(122, 82, 56, 0.45);
+}
+html:not(.pb) .dk-title .pb-line {
+  position: relative;
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 38px);
+  line-height: 1.2;
+  color: #8a3b34;
+}
+html:not(.pb) .dk-title .pb-sticker {
+  position: absolute;
+  right: -2%;
+  bottom: 4%;
+  width: min(7vw, 110px);
+  transform: rotate(8deg);
+  filter: drop-shadow(0 4px 5px rgba(40, 20, 5, 0.25));
+}
+html:not(.pb) .dk-title .pb-star {
+  position: absolute;
+  left: 7%;
+  bottom: 6%;
+  width: min(3vw, 46px);
+  color: #b98a4a;
+}
+html:not(.pb) .dk-title .pb-next {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.5%;
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 24px);
+  color: #7a5238;
+  opacity: 0.8;
+}
+html:not(.pb) .dk-note {
+  position: relative;
+  width: min(32vw, 500px);
+  padding: 7vh 3vw 6vh;
+  text-align: center;
+  background: var(--noise), #fdf6e6;
+  background-size: 220px, cover;
+  box-shadow: 0 10px 24px rgba(40, 20, 5, 0.22);
+  transform: rotate(1.4deg);
+}
+html:not(.pb) .dk-note-tape {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: min(9vw, 150px);
+  height: min(2.2vw, 36px);
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(214, 196, 140, 0.8);
+}
+html:not(.pb) .dk-note .type {
+  margin: 0 0 2vh;
+  font-size: clamp(11px, 0.9vw, 16px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a5238;
+}
+html:not(.pb) .dk-note-text {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 52px);
+  line-height: 1.2;
+  color: #8a3b34;
+}
+html:not(.pb) .dk-note-sticker {
+  display: block;
+  width: min(8vw, 130px);
+  margin: 3vh auto 0;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 4px 5px rgba(40, 20, 5, 0.22));
+}
